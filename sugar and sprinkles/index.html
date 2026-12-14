@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugar & Sprinkles – Private Baking & Cake Decorating Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#F4A6B8; --raspberry:#D6336C; --cream:#FFF8F0; --white:#FFFFFF;
+  --cocoa:#4A2C2A; --pistachio:#B7D9A8; --butter:#FFE29A;
+  --cocoa-soft:#7a5a57; --line:#f0dfd3;
+  --shadow:0 6px 18px rgba(74,44,42,.09);
+  --radius:20px;
+  --font-head:'Fraunces',Georgia,serif;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--cocoa);font-family:var(--font-body);font-size:16px;line-height:1.55;padding-bottom:76px}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--raspberry);outline-offset:2px}
+
+/* Header */
+.site-header{background:var(--white);border-bottom:1px solid var(--line);padding:14px 16px;text-align:center}
+.brand{font-family:var(--font-head);font-weight:700;font-size:1.35rem;color:var(--raspberry)}
+.brand small{display:block;font-family:var(--font-body);font-weight:600;font-size:.78rem;color:var(--cocoa-soft)}
+
+/* Tabs: bottom bar on mobile, top bar on larger screens */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--white);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(74,44,42,.08);padding-bottom:env(safe-area-inset-bottom,0)}
+.tab{flex:1;min-height:56px;border:0;background:none;cursor:pointer;font-weight:700;font-size:.9rem;color:var(--cocoa-soft);border-top:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--raspberry);border-top-color:var(--raspberry);background:#fff1f5}
+
+main{max-width:1100px;margin:0 auto;padding:20px 16px}
+.panel[hidden]{display:none}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 22px;border:0;border-radius:999px;background:var(--raspberry);color:var(--white);font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s,background .12s}
+.btn:hover{background:#b92a5c}
+.btn:active{transform:scale(.97)}
+.btn-ghost{background:var(--white);color:var(--raspberry);border:2px solid var(--raspberry)}
+.btn-ghost:hover{background:#fff1f5}
+
+/* Home */
+.hero{background:var(--pink);border-radius:28px;padding:36px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:var(--butter);opacity:.7}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:2.3rem;color:var(--cocoa);margin-bottom:10px}
+.hero p{max-width:34ch;margin-bottom:22px;font-size:1.05rem}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.hours{margin-top:18px}
+.hours h2{font-size:1.3rem;margin-bottom:12px}
+.hours dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.hours dt{font-weight:700}
+.hours dd{margin:0}
+.closed{color:var(--raspberry);font-weight:700}
+.note{margin-top:12px;color:var(--cocoa-soft);font-size:.92rem}
+
+/* Services */
+.section-head h2{font-size:1.7rem}
+.section-head p{color:var(--cocoa-soft);margin-top:4px}
+.filters{display:grid;gap:10px;margin:16px 0}
+.field{width:100%;min-height:48px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--white)}
+.field:focus{border-color:var(--raspberry);outline:none}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+.svc{display:flex;flex-direction:column;gap:10px}
+.svc h3{font-size:1.15rem}
+.chip{align-self:flex-start;background:var(--butter);border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700}
+.svc .desc{color:var(--cocoa-soft);font-size:.95rem;flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.price{color:var(--raspberry);font-size:1.15rem}
+.svc .btn{width:100%}
+
+/* Skeleton / states */
+.skel{pointer-events:none}
+.bar{height:14px;border-radius:8px;background:linear-gradient(90deg,#f6e9df 25%,#fff3ea 50%,#f6e9df 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.state{text-align:center;padding:36px 20px}
+.state h3{font-size:1.25rem;margin-bottom:6px}
+.state p{color:var(--cocoa-soft);margin-bottom:16px}
+.state .emoji{font-size:2.4rem;display:block;margin-bottom:8px}
+
+@media (min-width:640px){
+  .hero{padding:52px 40px}
+  .hero h1{font-size:3rem}
+  .filters{grid-template-columns:1fr 240px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1024px){
+  body{padding-bottom:0}
+  .tabs{position:sticky;top:0;bottom:auto;justify-content:center;gap:6px;padding:8px;border-top:0;border-bottom:1px solid var(--line);box-shadow:none}
+  .tab{flex:0 0 auto;min-width:130px;min-height:44px;border-top:0;border-radius:999px}
+  .tab[aria-selected="true"]{background:var(--raspberry);color:var(--white)}
+  .hero h1{font-size:3.6rem}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Booking wizard ===== */
+.bk-progress{display:flex;gap:6px;margin:0 0 6px;padding:0;list-style:none}
+.bk-progress li{flex:1;height:8px;border-radius:99px;background:#f0e3d6;transition:background .2s}
+.bk-progress li.done{background:var(--pink)}
+.bk-progress li.active{background:var(--raspberry)}
+.bk-stepname{font-size:.85rem;color:var(--cocoa);opacity:.75;margin:0 0 14px}
+.bk-card{background:var(--white);border-radius:20px;box-shadow:0 6px 20px rgba(74,44,42,.08);padding:18px;color:var(--cocoa)}
+.bk-card h2{margin:0 0 4px;font-size:1.25rem;color:var(--cocoa)}
+.bk-sub{margin:0 0 14px;font-size:.9rem;opacity:.75}
+.bk-list{display:grid;gap:10px;grid-template-columns:1fr}
+.bk-opt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;
+  min-height:44px;padding:12px 14px;border:2px solid #f0e3d6;border-radius:16px;background:var(--white);
+  color:var(--cocoa);font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.bk-opt:hover{border-color:var(--pink)}
+.bk-opt.selected{border-color:var(--raspberry);box-shadow:0 0 0 3px rgba(214,51,108,.15)}
+.bk-opt .t{font-weight:700}
+.bk-opt .m{font-size:.85rem;opacity:.75;margin-top:2px}
+.bk-opt .r{white-space:nowrap;font-weight:700;color:var(--raspberry);text-align:right}
+.bk-stars{color:#e0a100;font-weight:700}
+.bk-dates{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity}
+.bk-date{flex:0 0 64px;min-height:64px;scroll-snap-align:start;border:2px solid #f0e3d6;border-radius:14px;background:#fff;
+  color:var(--cocoa);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.bk-date .dn{font-size:1.15rem;font-weight:700}
+.bk-date .dw,.bk-date .dm{font-size:.72rem;opacity:.75}
+.bk-date.selected{border-color:var(--raspberry);background:var(--raspberry);color:#fff}
+.bk-date:disabled{background:#f3f0ed;color:#aaa;cursor:not-allowed;text-decoration:line-through}
+.bk-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.bk-slot{min-height:44px;border:2px solid var(--pistachio);border-radius:12px;background:#fff;color:var(--cocoa);font:inherit;font-weight:600;cursor:pointer}
+.bk-slot.selected{background:var(--raspberry);border-color:var(--raspberry);color:#fff}
+.bk-slot:disabled{border-color:#e6e1dc;background:#f3f0ed;color:#aaa;cursor:not-allowed;text-decoration:line-through}
+.bk-field{margin-bottom:14px}
+.bk-field label{display:block;font-weight:700;margin-bottom:6px}
+.bk-field input,.bk-field textarea{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:2px solid #f0e3d6;
+  border-radius:12px;font:inherit;color:var(--cocoa);background:#fff}
+.bk-field input:focus,.bk-field textarea:focus{outline:none;border-color:var(--raspberry)}
+.bk-field.invalid input,.bk-field.invalid textarea{border-color:#c0392b}
+.bk-msg{display:block;min-height:1.1em;font-size:.82rem;margin-top:4px}
+.bk-msg.err{color:#c0392b}.bk-msg.ok{color:#3d7a2e}.bk-msg.hint{opacity:.7}
+.bk-summary{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 14px}
+.bk-summary dt{opacity:.7}.bk-summary dd{margin:0;font-weight:700;text-align:right}
+.bk-alert{padding:10px 12px;border-radius:12px;margin:0 0 12px;font-size:.9rem}
+.bk-alert.err{background:#fde8e8;color:#8a1f1f}
+.bk-alert.warn{background:var(--butter);color:var(--cocoa)}
+.bk-alert.ok{background:var(--pistachio);color:var(--cocoa)}
+.bk-nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.bk-btn{min-height:44px;padding:0 20px;border:0;border-radius:99px;font:inherit;font-weight:700;cursor:pointer;
+  background:var(--raspberry);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.bk-btn.secondary{background:#fff;color:var(--raspberry);border:2px solid var(--raspberry)}
+.bk-btn:disabled{opacity:.5;cursor:not-allowed}
+.bk-state{padding:18px;text-align:center;opacity:.8}
+.bk-spinner{display:inline-block;width:18px;height:18px;border:3px solid var(--pink);border-top-color:var(--raspberry);
+  border-radius:50%;animation:bkspin .8s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+.bk-success{text-align:center}
+.bk-success .id{display:inline-block;margin:8px 0 14px;padding:8px 16px;border-radius:99px;background:var(--butter);font-weight:800;letter-spacing:.5px}
+@media (min-width:640px){
+  .bk-list{grid-template-columns:1fr 1fr}
+  .bk-slots{grid-template-columns:repeat(4,1fr)}
+  .bk-card{padding:24px}
+}
+@media (min-width:1024px){ .bk-slots{grid-template-columns:repeat(6,1fr)} }
+
+/* ===== MY CARD (mc-) + HOME REVIEWS (rv-) ===== */
+.mc-wrap{max-width:720px;margin:0 auto;padding:16px}
+.mc-title{color:var(--cocoa);margin:0 0 4px}
+.mc-lead{color:var(--cocoa);opacity:.75;margin:0 0 16px}
+.mc-label{display:block;font-weight:600;color:var(--cocoa);margin-bottom:6px}
+.mc-row{display:flex;gap:8px}
+.mc-input{flex:1;min-width:0;min-height:44px;padding:10px 14px;border:2px solid var(--pink);border-radius:12px;background:var(--white);color:var(--cocoa);font:inherit}
+.mc-input:focus{outline:none;border-color:var(--raspberry)}
+.mc-btn{min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:var(--raspberry);color:#fff;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(214,51,108,.25)}
+.mc-btn:disabled{opacity:.6;cursor:not-allowed}
+.mc-btn--ghost{background:transparent;color:var(--raspberry);border:2px solid var(--raspberry);box-shadow:none}
+.mc-btn--sm{min-height:44px;padding:8px 14px;font-size:.9rem}
+.mc-error{color:var(--raspberry);margin:8px 0 0;font-size:.9rem}
+.mc-msg{margin:16px 0;padding:16px;border-radius:16px;background:var(--white);box-shadow:0 4px 14px rgba(74,44,42,.08);color:var(--cocoa);text-align:center}
+.mc-msg--error{border:2px solid var(--pink)}
+.mc-msg .mc-btn{margin-top:10px}
+
+/* Stamp card */
+.mc-card{margin:20px 0;padding:20px;border-radius:20px;background:var(--white);box-shadow:0 6px 20px rgba(74,44,42,.1)}
+.mc-card__head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:14px;color:var(--cocoa)}
+.mc-card__name{font-weight:700;font-size:1.1rem}
+.mc-card__count{font-weight:600;color:var(--raspberry)}
+.mc-stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:360px;margin:0 auto 14px}
+.mc-stamp{aspect-ratio:1/1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:2px dashed var(--pink);color:transparent;background:var(--cream)}
+.mc-stamp--on{background:var(--butter);border:2px solid var(--cocoa);color:var(--cocoa)}
+.mc-progress{text-align:center;color:var(--cocoa);font-weight:600;margin:0}
+.mc-reward{margin-top:10px;padding:14px;border-radius:14px;background:var(--pistachio);color:var(--cocoa);text-align:center;font-weight:700}
+.mc-meta{margin-top:10px;text-align:center;color:var(--cocoa);opacity:.7;font-size:.85rem}
+
+/* History */
+.mc-h3{color:var(--cocoa);margin:24px 0 10px}
+.mc-list{display:flex;flex-direction:column;gap:10px}
+.mc-item{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:var(--white);box-shadow:0 3px 12px rgba(74,44,42,.08);color:var(--cocoa)}
+.mc-item__title{font-weight:700}
+.mc-item__meta{font-size:.9rem;opacity:.8}
+.mc-item__side{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mc-price{font-weight:700}
+.mc-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--cocoa)}
+.mc-badge--pending{background:var(--butter)}
+.mc-badge--confirmed{background:var(--pistachio)}
+.mc-badge--done{background:var(--raspberry);color:#fff}
+.mc-badge--cancelled{background:#d9d9d9;color:#555}
+.mc-badge--reviewed{background:var(--cream);border:1px solid var(--pistachio)}
+
+/* Review modal */
+.mc-modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;background:rgba(74,44,42,.5);padding:0}
+.mc-modal[hidden]{display:none}
+.mc-dialog{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--white);border-radius:20px 20px 0 0;padding:20px;color:var(--cocoa)}
+.mc-dialog h3{margin:0 0 4px}
+.mc-dialog__sub{margin:0 0 14px;opacity:.75;font-size:.9rem}
+.mc-stars{display:flex;gap:4px;margin-bottom:12px}
+.mc-star{width:48px;height:48px;border:0;background:transparent;font-size:2rem;line-height:1;cursor:pointer;color:#d9c9c4}
+.mc-star--on{color:var(--raspberry)}
+.mc-textarea{width:100%;min-height:96px;padding:10px 14px;border:2px solid var(--pink);border-radius:12px;font:inherit;color:var(--cocoa);resize:vertical;box-sizing:border-box}
+.mc-textarea:focus{outline:none;border-color:var(--raspberry)}
+.mc-counter{text-align:right;font-size:.8rem;opacity:.7;margin:4px 0 12px}
+.mc-actions{display:flex;gap:8px;justify-content:flex-end}
+
+/* Home reviews */
+.rv-section{max-width:720px;margin:32px auto 0;padding:16px}
+.rv-title{color:var(--cocoa);margin:0 0 12px}
+.rv-summary{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--white);box-shadow:0 4px 14px rgba(74,44,42,.08);margin-bottom:12px;color:var(--cocoa)}
+.rv-avg{font-size:2.2rem;font-weight:800;color:var(--raspberry);line-height:1}
+.rv-stars{color:var(--raspberry);letter-spacing:2px;white-space:nowrap}
+.rv-count{font-size:.9rem;opacity:.75}
+.rv-list{display:flex;flex-direction:column;gap:10px}
+.rv-card{padding:14px;border-radius:16px;background:var(--white);box-shadow:0 3px 12px rgba(74,44,42,.08);color:var(--cocoa)}
+.rv-card__top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.rv-name{font-weight:700}
+.rv-comment{margin:6px 0;line-height:1.5}
+.rv-meta{font-size:.85rem;opacity:.75}
+
+@media (min-width:640px){
+  .mc-item{flex-direction:row;justify-content:space-between;align-items:center}
+  .mc-modal{align-items:center;padding:16px}
+  .mc-dialog{border-radius:20px}
+  .rv-list{display:grid;grid-template-columns:repeat(3,1fr)}
+}
+
+/* ===== ADMIN PANEL (adm-) ===== */
+.adm-link{font-size:.8rem;color:var(--cocoa-soft);text-decoration:underline;cursor:pointer;background:none;border:0;font-family:var(--font-body)}
+.adm-overlay{position:fixed;inset:0;z-index:9999;background:var(--cream);overflow-y:auto;font-family:var(--font-body);color:var(--cocoa)}
+.adm-overlay[hidden]{display:none}
+.adm-wrap{max-width:1100px;margin:0 auto;padding:16px}
+.adm-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.adm-top h2{font-family:var(--font-head);margin:0;font-size:1.4rem}
+.adm-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;border:1px solid var(--line)}
+.adm-login{max-width:340px;margin:12vh auto 0;text-align:center}
+.adm-login h2{font-family:var(--font-head);margin:0 0 6px}
+.adm-input,.adm-select{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;color:var(--cocoa);background:var(--white);box-sizing:border-box}
+.adm-input:focus,.adm-select:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+.adm-btn{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--raspberry);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.adm-btn:disabled{opacity:.6;cursor:wait}
+.adm-btn.adm-ghost{background:var(--white);color:var(--raspberry);border:1.5px solid var(--raspberry)}
+.adm-btn.adm-sm{min-height:34px;padding:4px 12px;font-size:.8rem}
+.adm-err{color:var(--raspberry);font-size:.9rem;margin-top:8px;min-height:1.2em}
+.adm-tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.adm-tab{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--cocoa);font:inherit;font-weight:700;cursor:pointer}
+.adm-tab.adm-on{background:var(--pink);border-color:var(--pink)}
+.adm-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.adm-bar .adm-input,.adm-bar .adm-select{width:auto;flex:1 1 150px}
+.adm-alert{background:var(--butter);border:2px solid var(--raspberry);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.adm-msg{padding:24px;text-align:center;color:var(--cocoa-soft)}
+.adm-grid-scroll{overflow-x:auto}
+.adm-grid{display:grid;gap:6px;min-width:560px}
+.adm-gh{font-weight:800;text-align:center;padding:8px;background:var(--pink);border-radius:10px}
+.adm-gt{font-weight:700;color:var(--cocoa-soft);padding:8px 4px;font-size:.85rem}
+.adm-cell{min-height:56px;border:1px dashed var(--line);border-radius:10px;padding:4px;display:flex;flex-direction:column;gap:4px}
+.adm-bk{border-radius:10px;padding:6px 8px;font-size:.78rem;line-height:1.35;border:1px solid rgba(74,44,42,.15)}
+.adm-bk b{display:block}
+.adm-s-Pending{background:var(--butter)}
+.adm-s-Confirmed{background:var(--pistachio)}
+.adm-s-Done{background:var(--raspberry);color:#fff}
+.adm-s-Cancelled{background:#e3e0de;color:#6b6462;text-decoration:line-through}
+.adm-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;font-weight:800;text-decoration:none}
+.adm-acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.adm-acts .adm-btn{min-height:30px;padding:2px 10px;font-size:.72rem}
+.adm-table-wrap{overflow-x:auto}
+.adm-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.adm-table th,.adm-table td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.adm-table th{background:var(--cream);white-space:nowrap}
+@media (max-width:640px){.adm-wrap{padding:10px}.adm-top h2{font-size:1.15rem}}
+/* ===== ADMIN REPORTS (rep-) ===== */
+.rep-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.rep-bar .adm-input{width:auto;flex:0 1 190px}
+.rep-src{font-size:.78rem;color:var(--cocoa-soft);margin:0 0 10px}
+.rep-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.rep-kpi{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.rep-kpi .l{font-size:.78rem;color:var(--cocoa-soft);font-weight:700}
+.rep-kpi .v{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--raspberry);word-break:break-word}
+.rep-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+.rep-box{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--white)}
+.rep-box h3{font-size:1rem;margin:0 0 8px}
+.rep-chart{position:relative;height:280px}
+.rep-empty{height:100%;display:flex;align-items:center;justify-content:center;color:var(--cocoa-soft);text-align:center}
+@media (min-width:900px){
+  .rep-cards{grid-template-columns:repeat(4,1fr)}
+  .rep-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">Sugar & Sprinkles<small>Private Baking & Cake Decorating Studio</small></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Main sections">
+  <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" data-tab="home" aria-selected="true">Home</button>
+  <button class="tab" role="tab" id="tab-services" aria-controls="panel-services" data-tab="services" aria-selected="false">Services</button>
+  <button class="tab" role="tab" id="tab-booking" aria-controls="panel-booking" data-tab="booking" aria-selected="false">Booking</button>
+  <button class="tab" role="tab" id="tab-card" aria-controls="panel-card" data-tab="card" aria-selected="false">My Card</button>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+    <div class="hero">
+      <h1>Sugar & Sprinkles</h1>
+      <p>Book a private baking or cake decorating session with one of our instructors in Jababeka, Cikarang.</p>
+      <button class="btn" type="button" data-goto="booking">Book Now</button>
+    </div>
+    <div class="card hours">
+      <h2>Opening hours</h2>
+      <dl>
+        <dt>Tuesday – Sunday</dt><dd>10:00 – 21:00 WIB</dd>
+        <dt>Monday</dt><dd class="closed">Closed</dd>
+      </dl>
+      <p class="note">Every booking is a private session with one instructor. You can book up to 14 days ahead.</p>
+    </div>
+
+    <!-- ===== HOME REVIEWS: last child of #panel-home ===== -->
+    <section id="home-reviews" class="rv-section" aria-labelledby="rv-title">
+      <h2 id="rv-title" class="rv-title">What our guests say</h2>
+      <div id="rv-body"></div>
+    </section>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="panel" id="panel-services" role="tabpanel" aria-labelledby="tab-services" hidden>
+    <div class="section-head">
+      <h2>Our services</h2>
+      <p>Pick a class, then choose your instructor and time.</p>
+    </div>
+    <div class="filters">
+      <input class="field" id="search" type="search" placeholder="Search services…" aria-label="Search services" autocomplete="off">
+      <select class="field" id="category" aria-label="Filter by category"><option value="">All categories</option></select>
+    </div>
+    <div id="services-out" aria-live="polite"></div>
+  </section>
+
+  <!-- BOOKING (5-step wizard) -->
+  <section class="panel" id="panel-booking" role="tabpanel" aria-labelledby="tab-booking" hidden>
+    <div id="bookingRoot" aria-live="polite"></div>
+  </section>
+
+  <!-- MY CARD -->
+  <section class="panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card" hidden>
+    <div class="mc-wrap">
+      <h2 class="mc-title">My Card</h2>
+      <p class="mc-lead">Enter your WhatsApp number to see your stamps, bookings and reviews.</p>
+
+      <label class="mc-label" for="mc-wa">WhatsApp number</label>
+      <div class="mc-row">
+        <input id="mc-wa" class="mc-input" type="tel" inputmode="numeric"
+               autocomplete="tel" placeholder="e.g. 0812 3456 7890" />
+        <button id="mc-check" class="mc-btn" type="button">Check</button>
+      </div>
+      <p id="mc-field-error" class="mc-error" role="alert" hidden></p>
+
+      <div id="mc-status" aria-live="polite"></div>
+
+      <div id="mc-result" hidden>
+        <section id="mc-card" class="mc-card" aria-label="Loyalty stamp card"></section>
+        <h3 class="mc-h3">Booking history</h3>
+        <div id="mc-history" class="mc-list"></div>
+      </div>
+    </div>
+
+    <!-- Review dialog (stays inside #panel-card, after the wrapper above) -->
+    <div id="mc-modal" class="mc-modal" hidden>
+      <div class="mc-dialog" role="dialog" aria-modal="true" aria-labelledby="mc-modal-title">
+        <h3 id="mc-modal-title">Give Review</h3>
+        <p id="mc-modal-sub" class="mc-dialog__sub"></p>
+        <div id="mc-stars" class="mc-stars" role="radiogroup" aria-label="Rating"></div>
+        <label class="mc-label" for="mc-comment">Comment</label>
+        <textarea id="mc-comment" class="mc-textarea" maxlength="200"
+                  placeholder="Tell us how your session went..."></textarea>
+        <div class="mc-counter"><span id="mc-count">0</span>/200</div>
+        <p id="mc-modal-error" class="mc-error" role="alert" hidden></p>
+        <div class="mc-actions">
+          <button id="mc-cancel" class="mc-btn mc-btn--ghost" type="button">Cancel</button>
+          <button id="mc-submit" class="mc-btn" type="button">Submit review</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN: link & full-screen overlay -->
+  <div style="text-align:center;margin-top:24px">
+    <a href="#admin" class="adm-link" id="adm-open-link">Admin</a>
+  </div>
+  <section id="adm-root" class="adm-overlay" hidden aria-label="Admin panel">
+    <div class="adm-wrap" id="adm-body"></div>
+  </section>
+</main>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbwjKgwCEXaLfiSV_j7bgAcQpFsTxjdo0zraIJGq2lxunkEmAtGeyaHr9nOUtT5n8fjR/exec";
+const ADMIN_WA = "6281200000000";
+
+async function apiGet(action, params = {}) {
+  const qs = new URLSearchParams({ action, ...params });
+  const res = await fetch(`${API_URL}?${qs}`);
+  return res.json();
+}
+async function apiPost(action, data = {}) {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    body: JSON.stringify({ action, ...data, payload: data })
+  });
+  return res.json();
+}
+
+/* ---------- Helpers ---------- */
+const rupiahFmt = new Intl.NumberFormat('id-ID');
+function formatRupiah(n) { return 'Rp' + rupiahFmt.format(Number(n) || 0); }
+function esc(v) {
+  return String(v ?? '').replace(/[&<>"']/g, function(c) {
+    if (c === '&') return '&amp;';
+    if (c === '<') return '&lt;';
+    if (c === '>') return '&gt;';
+    if (c === '"') return '&quot;';
+    if (c === String.fromCharCode(39)) return '&#39;';
+    return c;
+  });
+}
+const $ = (s, r = document) => r.querySelector(s);
+function waNormalize(raw) {
+  let d = String(raw == null ? '' : raw).replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('620')) d = '62' + d.slice(3);
+  else if (d.startsWith('0')) d = '62' + d.slice(1);
+  else if (d.startsWith('8')) d = '62' + d;
+  return d;
+}
+function waIsValid(d) {
+  return /^628\d{7,11}$/.test(d);
+}
+
+/* ---------- State ---------- */
+const state = { services: [], selectedService: null, loaded: false };
+
+/* ---------- Tabs ---------- */
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  document.querySelectorAll('.panel').forEach(p => { p.hidden = p.id !== 'panel-' + name; });
+  if (name === 'booking') initBooking();
+  if (name === 'services' && !state.loaded) loadServices();
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+
+/* ---------- Services ---------- */
+const out = $('#services-out');
+
+function renderSkeleton() {
+  const card = `<div class="card svc skel" aria-hidden="true">
+    <div class="bar" style="width:70%;height:20px"></div><div class="bar" style="width:35%"></div>
+    <div class="bar"></div><div class="bar" style="width:85%"></div>
+    <div class="bar" style="width:50%;margin-top:8px"></div><div class="bar" style="height:44px;border-radius:999px"></div></div>`;
+  out.innerHTML = `<div class="grid" role="status" aria-label="Loading services">${card.repeat(6)}</div>`;
+}
+
+function renderError(msg) {
+  out.innerHTML = `<div class="card state" role="alert">
+    <span class="emoji" aria-hidden="true">😕</span>
+    <h3>We couldn't load the services</h3>
+    <p>${esc(msg || 'Something went wrong. Check your connection and try again.')}</p>
+    <button class="btn" type="button" id="retry">Try again</button></div>`;
+  $('#retry').addEventListener('click', loadServices);
+}
+
+async function loadServices() {
+  renderSkeleton();
+  try {
+    const res = await apiGet('getServices');
+    if (!res || !res.ok) throw new Error((res && res.error) || 'The server returned an error.');
+    const list = Array.isArray(res.data) ? res.data : [];
+    state.services = list.filter(s => String(s.active).toUpperCase() !== 'FALSE');
+    state.loaded = true;
+    buildCategories();
+    renderServices();
+  } catch (err) {
+    state.loaded = false;
+    renderError(err && err.message);
+  }
+}
+
+function buildCategories() {
+  const sel = $('#category');
+  const cats = [...new Set(state.services.map(s => s.category).filter(Boolean))];
+  sel.innerHTML = '<option value="">All categories</option>' +
+    cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+}
+
+function renderServices() {
+  const q = $('#search').value.trim().toLowerCase();
+  const cat = $('#category').value;
+  const items = state.services.filter(s =>
+    (!cat || s.category === cat) &&
+    (!q || `${s.name} ${s.description} ${s.category}`.toLowerCase().includes(q)));
+
+  if (!items.length) {
+    out.innerHTML = `<div class="card state"><span class="emoji" aria-hidden="true">🔍</span>
+      <h3>No services found</h3><p>Try a different search or choose another category.</p></div>`;
+    return;
+  }
+  out.innerHTML = `<div class="grid">${items.map(s => `
+    <article class="card svc">
+      <span class="chip">${esc(s.category)}</span>
+      <h3>${esc(s.name)}</h3>
+      <p class="desc">${esc(s.description)}</p>
+      <div class="meta"><span>${esc(s.duration_min)} min</span><span class="price">${formatRupiah(s.price_idr)}</span></div>
+      <button class="btn" type="button" data-choose="${esc(s.service_id)}" aria-label="Choose ${esc(s.name)}">Choose</button>
+    </article>`).join('')}</div>`;
+}
+
+out.addEventListener('click', e => {
+  const btn = e.target.closest('[data-choose]');
+  if (!btn) return;
+  state.selectedService = state.services.find(s => String(s.service_id) === btn.dataset.choose) || null;
+  switchTab('booking');
+});
+$('#search').addEventListener('input', () => state.loaded && renderServices());
+$('#category').addEventListener('change', () => state.loaded && renderServices());
+
+/* ================= Booking wizard ================= */
+const BK_ADMIN_WA = (typeof ADMIN_WA !== 'undefined') ? ADMIN_WA : '6281200000000';
+const BK_STEPS = ['Service', 'Instructor', 'Date & time', 'Your details', 'Confirm'];
+const BK_DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const BK_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+const bk = {
+  step: 1, services: [], instructors: [], ratings: {}, slots: [], slotsLoading: false, slotsError: '',
+  serviceId: '', instructorId: '', date: '', slot: null,
+  name: '', wa: '', notes: '',
+  submitting: false, error: '', notice: '', result: null,
+  loadedBase: false, loadingBase: false, baseError: '', lastPre: null, reqId: 0, bound: false
+};
+
+/* ---------- tiny helpers (safe fallbacks if your own exist) ---------- */
+function bkEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    if (c === '&') return '&amp;';
+    if (c === '<') return '&lt;';
+    if (c === '>') return '&gt;';
+    if (c === '"') return '&quot;';
+    if (c === String.fromCharCode(39)) return '&#39;';
+    return c;
+  });
+}
+function bkMoney(n){
+  return (typeof formatRupiah === 'function') ? formatRupiah(n) : 'Rp' + new Intl.NumberFormat('id-ID').format(n || 0);
+}
+function bkUnwrap(res){
+  if (res && typeof res === 'object' && !Array.isArray(res) && 'ok' in res) {
+    if (!res.ok) { const e = new Error(res.error || 'Request failed'); e.code = res.code || ''; throw e; }
+    return res.data;
+  }
+  return res;
+}
+async function bkGet(action, params){
+  if (typeof apiGet === 'function') return bkUnwrap(await apiGet(action, params || {}));
+  const qs = new URLSearchParams(Object.assign({ action }, params || {})).toString();
+  const r = await fetch(API_URL + '?' + qs);
+  return bkUnwrap(await r.json());
+}
+async function bkPost(body){
+  const { action, ...payload } = body || {};
+  if (typeof apiPost === 'function') return bkUnwrap(await apiPost(action, payload));
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: JSON.stringify(body) });
+  return bkUnwrap(await r.json());
+}
+
+/* ---------- date helpers (Asia/Jakarta) ---------- */
+function bkToday(){
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+function bkParts(iso){ const [y, m, d] = iso.split('-').map(Number); return { y, m, d }; }
+function bkAddDays(iso, n){ const p = bkParts(iso); return new Date(Date.UTC(p.y, p.m - 1, p.d + n)).toISOString().slice(0, 10); }
+function bkDow(iso){ const p = bkParts(iso); return new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(); }
+function bkLongDate(iso){ const p = bkParts(iso); return `${BK_DAYS[bkDow(iso)]}, ${p.d} ${BK_MONTHS[p.m - 1]} ${p.y}`; }
+
+/* ---------- phone validation ---------- */
+function bkNormalizeWA(raw) {
+  return waNormalize(raw);
+}
+function bkValidateWA(raw) {
+  if (!String(raw || '').trim()) return { ok: false, msg: 'WhatsApp number is required.' };
+  const n = waNormalize(raw);
+  if (!waIsValid(n)) return { ok: false, msg: 'Enter a valid mobile number, e.g. 0812 3456 7890.' };
+  return { ok: true, value: n, msg: 'Will be saved as +' + n };
+}
+function bkValidateName(v) {
+  const s = String(v ?? '').trim();
+  if (!s) return { ok: false, msg: 'Name is required.' };
+  if (s.length > 80) return { ok: false, msg: 'Max 80 characters.' };
+  return { ok: true, msg: '' };
+}
+
+/* ---------- lookups ---------- */
+const bkService = () => bk.services.find(s => String(s.service_id) === String(bk.serviceId));
+const bkInstructor = id => bk.instructors.find(i => String(i.barber_id) === String(id));
+function bkInstructorLabel(){
+  if (bk.instructorId === 'ANY') {
+    const id = bk.slot && bk.slot.instructor_ids && bk.slot.instructor_ids[0];
+    const ins = id && bkInstructor(id);
+    return ins ? ins.name + ' (auto-assigned)' : 'Any available';
+  }
+  const i = bkInstructor(bk.instructorId);
+  return i ? i.name : '';
+}
+function bkResolvedInstructorId(){
+  if (bk.instructorId !== 'ANY') return bk.instructorId;
+  return (bk.slot && bk.slot.instructor_ids && bk.slot.instructor_ids[0]) || 'ANY';
+}
+
+/* ---------- data loading ---------- */
+async function bkLoadBase(){
+  if (bk.loadingBase) return;
+  bk.loadingBase = true; bk.baseError = ''; bkRender();
+  try {
+    if (!bk.services.length) {
+      bk.services = (typeof state !== 'undefined' && Array.isArray(state.services) && state.services.length)
+        ? state.services : (await bkGet('getServices')) || [];
+    }
+    bk.instructors = (await bkGet('getInstructors')) || [];
+    bk.loadedBase = true;
+    try {
+      const reviews = await bkGet('getReviews');
+      const list = Array.isArray(reviews) ? reviews : [];
+      const agg = {};
+      list.forEach(r => {
+        const v = Number(r.rating); if (!r.barber_id || !(v >= 1 && v <= 5)) return;
+        (agg[r.barber_id] = agg[r.barber_id] || { sum: 0, n: 0 }); agg[r.barber_id].sum += v; agg[r.barber_id].n++;
+      });
+      bk.ratings = {};
+      Object.keys(agg).forEach(k => bk.ratings[k] = { avg: agg[k].sum / agg[k].n, n: agg[k].n });
+    } catch (e) { bk.ratings = {}; }
+  } catch (e) {
+    bk.baseError = e.message || 'Could not load booking data.';
+  } finally {
+    bk.loadingBase = false; bkRender();
+  }
+}
+
+async function bkLoadSlots(){
+  if (!bk.date || !bk.serviceId || !bk.instructorId) return;
+  const id = ++bk.reqId;
+  bk.slotsLoading = true; bk.slotsError = ''; bk.slots = []; bkRenderSlots();
+  try {
+    const data = await bkGet('getAvailability', { date: bk.date, serviceId: bk.serviceId, instructorId: bk.instructorId });
+    if (id !== bk.reqId) return;
+    bk.slots = (data && data.slots) || [];
+    if (bk.slot && !bk.slots.some(s => s.time === bk.slot.time && s.available)) bk.slot = null;
+  } catch (e) {
+    if (id !== bk.reqId) return;
+    bk.slotsError = e.message || 'Could not load time slots.';
+  } finally {
+    if (id === bk.reqId) { bk.slotsLoading = false; bkRenderSlots(); bkUpdateNav(); }
+  }
+}
+
+/* ---------- pre-select from Services tab ---------- */
+function bkSyncPreselect(){
+  if (typeof state === 'undefined' || !state.selectedService) return;
+  const sel = state.selectedService;
+  const id = (typeof sel === 'object') ? sel.service_id : sel;
+  if (id && id !== bk.lastPre) {
+    bk.lastPre = id;
+    if (String(bk.serviceId) !== String(id)) { bk.serviceId = id; bk.slot = null; bk.slots = []; }
+  }
+}
+
+/* ---------- validation per step ---------- */
+function bkCanNext(){
+  switch (bk.step) {
+    case 1: return !!bk.serviceId;
+    case 2: return !!bk.instructorId;
+    case 3: return !!(bk.date && bk.slot);
+    case 4: return bkValidateName(bk.name).ok && bkValidateWA(bk.wa).ok && bk.notes.length <= 300;
+    default: return false;
+  }
+}
+
+/* ---------- rendering ---------- */
+function bkProgressHtml(){
+  const items = BK_STEPS.map((_, i) => {
+    const n = i + 1; const cls = n < bk.step ? 'done' : (n === bk.step ? 'active' : '');
+    return `<li class="${cls}"></li>`;
+  }).join('');
+  return `<ol class="bk-progress" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${bk.step}">${items}</ol>
+          <p class="bk-stepname">Step ${bk.step} of 5 · ${BK_STEPS[bk.step - 1]}</p>`;
+}
+
+function bkStep1(){
+  if (!bk.services.length) return '<div class="bk-state">No services available right now.</div>';
+  return `<h2>Choose a service</h2><p class="bk-sub">Every booking is a private session with one instructor.</p>
+    <div class="bk-list">${bk.services.map(s => `
+      <button type="button" class="bk-opt ${String(s.service_id) === String(bk.serviceId) ? 'selected' : ''}" data-act="pick-service" data-id="${bkEsc(s.service_id)}">
+        <span><div class="t">${bkEsc(s.name)}</div><div class="m">${bkEsc(s.duration_min)} min${s.category ? ' · ' + bkEsc(s.category) : ''}</div></span>
+        <span class="r">${bkEsc(bkMoney(s.price_idr))}</span>
+      </button>`).join('')}</div>`;
+}
+
+function bkStep2(){
+  const ratingHtml = id => {
+    const r = bk.ratings[id];
+    return r ? `<span class="bk-stars">★ ${r.avg.toFixed(1)}</span> <span>(${r.n})</span>` : '<span>No reviews yet</span>';
+  };
+  const cards = bk.instructors.map(i => `
+    <button type="button" class="bk-opt ${String(bk.instructorId) === String(i.barber_id) ? 'selected' : ''}" data-act="pick-instructor" data-id="${bkEsc(i.barber_id)}">
+      <span><div class="t">${bkEsc(i.name)}</div><div class="m">${bkEsc(i.specialty || '')}</div></span>
+      <span class="r" style="font-weight:600;color:var(--cocoa)">${ratingHtml(i.barber_id)}</span>
+    </button>`).join('');
+  return `<h2>Choose an instructor</h2><p class="bk-sub">Pick your favourite, or let us assign whoever is free.</p>
+    <div class="bk-list">
+      <button type="button" class="bk-opt ${bk.instructorId === 'ANY' ? 'selected' : ''}" data-act="pick-instructor" data-id="ANY">
+        <span><div class="t">Any available</div><div class="m">We'll assign a free instructor for your time</div></span>
+        <span class="r">✨</span>
+      </button>${cards}
+    </div>`;
+}
+
+function bkStep3(){
+  const today = bkToday(); const chips = [];
+  for (let i = 0; i <= 14; i++) {
+    const iso = bkAddDays(today, i); const p = bkParts(iso); const dow = bkDow(iso);
+    chips.push(`<button type="button" class="bk-date ${iso === bk.date ? 'selected' : ''}" data-act="pick-date" data-date="${iso}" ${dow === 1 ? 'disabled title="Closed on Mondays"' : ''}>
+      <span class="dw">${BK_DAYS[dow].slice(0, 3)}</span><span class="dn">${p.d}</span><span class="dm">${BK_MONTHS[p.m - 1].slice(0, 3)}</span></button>`);
+  }
+  return `<h2>Pick a date & time</h2><p class="bk-sub">Open Tuesday–Sunday, 10:00–21:00 WIB. Closed on Mondays.</p>
+    ${bk.notice ? `<div class="bk-alert warn">${bkEsc(bk.notice)}</div>` : ''}
+    <div class="bk-dates" role="listbox" aria-label="Choose a date">${chips.join('')}</div>
+    <div id="bkSlots"></div>`;
+}
+
+function bkRenderSlots(){
+  const box = document.getElementById('bkSlots'); if (!box) return;
+  if (!bk.date) { box.innerHTML = '<div class="bk-state">Select a date to see available times.</div>'; return; }
+  if (bk.slotsLoading) { box.innerHTML = '<div class="bk-state"><span class="bk-spinner"></span>Loading time slots…</div>'; return; }
+  if (bk.slotsError) { box.innerHTML = `<div class="bk-alert err">${bkEsc(bk.slotsError)}</div><button type="button" class="bk-btn secondary" data-act="retry-slots">Try again</button>`; return; }
+  if (!bk.slots.length) { box.innerHTML = '<div class="bk-state">No time slots for this day.</div>'; return; }
+  const anyFree = bk.slots.some(s => s.available);
+  box.innerHTML = (anyFree ? '' : '<div class="bk-alert warn">Fully booked on this date. Please try another day.</div>') +
+    `<div class="bk-slots">${bk.slots.map(s => `
+      <button type="button" class="bk-slot ${bk.slot && bk.slot.time === s.time ? 'selected' : ''}" data-act="pick-slot" data-time="${bkEsc(s.time)}"
+        ${s.available ? '' : 'disabled'} title="${s.available ? bkEsc(s.time + ' – ' + s.end_time) : bkEsc(s.reason || 'Unavailable')}">${bkEsc(s.time)}</button>`).join('')}</div>`;
+}
+
+function bkStep4(){
+  return `<h2>Your details</h2><p class="bk-sub">We'll confirm your booking via WhatsApp.</p>
+    <div class="bk-field" id="bkF-name"><label for="bkName">Full name *</label>
+      <input id="bkName" type="text" maxlength="90" autocomplete="name" value="${bkEsc(bk.name)}" data-field="name">
+      <span class="bk-msg" id="bkM-name"></span></div>
+    <div class="bk-field" id="bkF-wa"><label for="bkWa">WhatsApp number *</label>
+      <input id="bkWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08123456789 or 62812…" value="${bkEsc(bk.wa)}" data-field="wa">
+      <span class="bk-msg" id="bkM-wa"></span></div>
+    <div class="bk-field" id="bkF-notes"><label for="bkNotes">Notes (optional)</label>
+      <textarea id="bkNotes" rows="3" maxlength="320" data-field="notes" placeholder="Allergies, theme ideas, etc.">${bkEsc(bk.notes)}</textarea>
+      <span class="bk-msg hint" id="bkM-notes"></span></div>`;
+}
+
+function bkStep5(){
+  const s = bkService(); if (!s) return '<div class="bk-state">Please go back and choose a service.</div>';
+  const endTime = bk.slot ? bk.slot.end_time : '';
+  return `<h2>Review & confirm</h2><p class="bk-sub">Check everything before you confirm.</p>
+    ${bk.error ? `<div class="bk-alert err">${bkEsc(bk.error)}</div>` : ''}
+    <dl class="bk-summary">
+      <dt>Service</dt><dd>${bkEsc(s.name)}</dd>
+      <dt>Instructor</dt><dd>${bkEsc(bkInstructorLabel())}</dd>
+      <dt>Date</dt><dd>${bkEsc(bkLongDate(bk.date))}</dd>
+      <dt>Time</dt><dd>${bkEsc(bk.slot.time)} – ${bkEsc(endTime)} WIB</dd>
+      <dt>Name</dt><dd>${bkEsc(bk.name.trim())}</dd>
+      <dt>WhatsApp</dt><dd>+${bkEsc(bkNormalizeWA(bk.wa))}</dd>
+      ${bk.notes.trim() ? `<dt>Notes</dt><dd>${bkEsc(bk.notes.trim())}</dd>` : ''}
+      <dt>Price</dt><dd>${bkEsc(bkMoney(s.price_idr))}</dd>
+    </dl>
+    <p class="bk-sub">Loyalty rewards (free Mini Bento Cake after 10 stamps) are applied automatically. The final price is shown after booking.</p>`;
+}
+
+function bkSuccessHtml(){
+  const d = bk.result;
+  const priceTxt = d.is_free_loyalty ? 'FREE (loyalty reward 🎉)' : bkMoney(d.price_idr);
+  const msg = [
+    'Hi Sugar & Sprinkles! I would like to confirm my booking:',
+    'Booking ID: ' + d.booking_id,
+    'Name: ' + d.customer_name,
+    'Service: ' + d.service_name,
+    'Instructor: ' + d.instructor_name,
+    'Date: ' + bkLongDate(d.date),
+    'Time: ' + d.start_time + ' - ' + d.end_time + ' WIB',
+    'Price: ' + (d.is_free_loyalty ? 'FREE (loyalty)' : bkMoney(d.price_idr)),
+    d.notes ? 'Notes: ' + d.notes : ''
+  ].filter(Boolean).join('\n');
+  const wa = 'https://wa.me/' + encodeURIComponent(d.admin_whatsapp || BK_ADMIN_WA) + '?text=' + encodeURIComponent(msg);
+  return `<div class="bk-card bk-success">
+    <h2>🎂 Booking received!</h2>
+    <div class="id">${bkEsc(d.booking_id)}</div>
+    <dl class="bk-summary">
+      <dt>Service</dt><dd>${bkEsc(d.service_name)}</dd>
+      <dt>Instructor</dt><dd>${bkEsc(d.instructor_name)}</dd>
+      <dt>Date</dt><dd>${bkEsc(bkLongDate(d.date))}</dd>
+      <dt>Time</dt><dd>${bkEsc(d.start_time)} – ${bkEsc(d.end_time)} WIB</dd>
+      <dt>Price</dt><dd>${bkEsc(priceTxt)}</dd>
+      <dt>Status</dt><dd>${bkEsc(d.status || 'Pending')}</dd>
+    </dl>
+    <div class="bk-alert ok">Please send this booking to our admin on WhatsApp to get it confirmed.</div>
+    <div class="bk-nav" style="justify-content:center;flex-wrap:wrap">
+      <a class="bk-btn" href="${bkEsc(wa)}" target="_blank" rel="noopener">Send to Admin WhatsApp</a>
+      <button type="button" class="bk-btn secondary" data-act="new-booking">Book another session</button>
+    </div></div>`;
+}
+
+function bkNavHtml(){
+  const back = bk.step > 1 ? '<button type="button" class="bk-btn secondary" data-act="back">Back</button>' : '<span></span>';
+  const next = bk.step < 5
+    ? `<button type="button" class="bk-btn" id="bkNext" data-act="next" ${bkCanNext() ? '' : 'disabled'}>Next</button>`
+    : `<button type="button" class="bk-btn" id="bkNext" data-act="confirm" ${bk.submitting ? 'disabled' : ''}>${bk.submitting ? 'Booking…' : 'Confirm Booking'}</button>`;
+  return `<div class="bk-nav">${back}${next}</div>`;
+}
+
+function bkUpdateNav(){
+  const b = document.getElementById('bkNext'); if (!b) return;
+  if (bk.step < 5) b.disabled = !bkCanNext();
+}
+
+function bkRender(){
+  const root = document.getElementById('bookingRoot'); if (!root) return;
+  bkBind(root);
+  if (bk.result) { root.innerHTML = bkSuccessHtml(); return; }
+  bkSyncPreselect();
+  if (bk.loadingBase) { root.innerHTML = '<div class="bk-card bk-state"><span class="bk-spinner"></span>Loading…</div>'; return; }
+  if (bk.baseError) {
+    root.innerHTML = `<div class="bk-card"><div class="bk-alert err">${bkEsc(bk.baseError)}</div><button type="button" class="bk-btn" data-act="reload-base">Try again</button></div>`;
+    return;
+  }
+  if (!bk.loadedBase) { bkLoadBase(); return; }
+  const body = [bkStep1, bkStep2, bkStep3, bkStep4, bkStep5][bk.step - 1]();
+  root.innerHTML = bkProgressHtml() + `<div class="bk-card">${body}${bkNavHtml()}</div>`;
+  if (bk.step === 3) { bkRenderSlots(); if (bk.date && !bk.slots.length && !bk.slotsLoading && !bk.slotsError) bkLoadSlots(); }
+  if (bk.step === 4) { bkValidateFields(false); }
+}
+
+/* ---------- step 4 live validation (no re-render, keeps focus) ---------- */
+function bkValidateFields(){
+  const set = (key, res, okMsg) => {
+    const f = document.getElementById('bkF-' + key), m = document.getElementById('bkM-' + key);
+    if (!f || !m) return;
+    const touched = bk['t_' + key];
+    f.classList.toggle('invalid', touched && !res.ok);
+    m.className = 'bk-msg ' + (res.ok ? 'ok' : (touched ? 'err' : 'hint'));
+    m.textContent = res.ok ? (okMsg || res.msg || '') : (touched ? res.msg : '');
+  };
+  set('name', bkValidateName(bk.name), '');
+  set('wa', bkValidateWA(bk.wa));
+  const nm = document.getElementById('bkM-notes');
+  if (nm) { nm.className = 'bk-msg ' + (bk.notes.length > 300 ? 'err' : 'hint'); nm.textContent = bk.notes.length + '/300' + (bk.notes.length > 300 ? ' – too long' : ''); }
+  bkUpdateNav();
+}
+
+/* ---------- submit ---------- */
+async function bkSubmit() {
+  if (bk.submitting) return;
+
+  const nameEl = document.getElementById('bkName');
+  const waEl = document.getElementById('bkWa');
+  const notesEl = document.getElementById('bkNotes');
+  if (nameEl) bk.name = nameEl.value;
+  if (waEl) bk.wa = waEl.value;
+  if (notesEl) bk.notes = notesEl.value;
+
+  const nameCheck = bkValidateName(bk.name);
+  const waCheck = bkValidateWA(bk.wa);
+
+  if (!bkService() || !bk.slot) {
+    bk.error = 'Please select a service and a valid time slot.';
+    bkRender();
+    return;
+  }
+  if (!nameCheck.ok) {
+    bk.error = nameCheck.msg || 'Name is required.';
+    bkRender();
+    return;
+  }
+  if (!waCheck.ok) {
+    bk.error = waCheck.msg || 'Please enter a valid WhatsApp number.';
+    bkRender();
+    return;
+  }
+
+  bk.submitting = true;
+  bk.error = '';
+  bkRender();
+
+  try {
+    const data = await bkPost({
+      action: 'createBooking',
+      serviceId: bk.serviceId,
+      instructorId: bkResolvedInstructorId(),
+      date: bk.date,
+      startTime: bk.slot.time,
+      name: bk.name.trim(),
+      whatsapp: waCheck.value,
+      notes: bk.notes.trim()
+    });
+    bk.result = data;
+    bk.submitting = false;
+    bkRender();
+  } catch (e) {
+    bk.submitting = false;
+    const code = e && e.code;
+    const msg = (e && e.message) || '';
+    if (code === 'SLOT_TAKEN' || /slot.*(taken|booked)|taken/i.test(msg)) {
+      bk.notice = 'Sorry, that time slot was just taken. Please choose another time.';
+      bk.slot = null;
+      bk.step = 3;
+      bk.slots = [];
+      bkRender();
+      bkLoadSlots();
+      return;
+    }
+    const friendly = {
+      INVALID_DATE: 'That date is not available. Please pick another date.',
+      INVALID_TIME: 'That time is not valid. Please pick another time.',
+      INVALID_WA: 'Please check your WhatsApp number.'
+    };
+    bk.error = friendly[code] || msg || 'Something went wrong. Please try again.';
+    bkRender();
+  }
+}
+
+/* ---------- events (delegated, bound once) ---------- */
+function bkBind(root){
+  if (bk.bound) return; bk.bound = true;
+  root.addEventListener('click', ev => {
+    const el = ev.target.closest('[data-act]'); if (!el || el.disabled) return;
+    const act = el.dataset.act;
+    switch (act) {
+      case 'pick-service':
+        if (String(bk.serviceId) !== el.dataset.id) { bk.serviceId = el.dataset.id; bk.slot = null; bk.slots = []; }
+        if (typeof state !== 'undefined') state.selectedService = bk.serviceId;
+        bkRender(); break;
+      case 'pick-instructor':
+        if (bk.instructorId !== el.dataset.id) { bk.instructorId = el.dataset.id; bk.slot = null; bk.slots = []; }
+        bkRender(); break;
+      case 'pick-date':
+        if (bkDow(el.dataset.date) === 1) return;
+        bk.date = el.dataset.date; bk.slot = null; bk.notice = '';
+        root.querySelectorAll('.bk-date').forEach(b => b.classList.toggle('selected', b.dataset.date === bk.date));
+        bkLoadSlots(); bkUpdateNav(); break;
+      case 'pick-slot':
+        bk.slot = bk.slots.find(s => s.time === el.dataset.time && s.available) || null;
+        bkRenderSlots(); bkUpdateNav(); break;
+      case 'retry-slots': bkLoadSlots(); break;
+      case 'reload-base': bk.baseError = ''; bkLoadBase(); break;
+      case 'next': if (bkCanNext() && bk.step < 5) { bk.step++; bk.error = ''; bk.notice = ''; bkRender(); window.scrollTo({ top: 0, behavior: 'smooth' }); } break;
+      case 'back': if (bk.step > 1) { bk.step--; bk.error = ''; bkRender(); } break;
+      case 'confirm': bkSubmit(); break;
+      case 'new-booking':
+        Object.assign(bk, { step: 1, serviceId: '', instructorId: '', date: '', slot: null, slots: [], name: '', wa: '', notes: '',
+          error: '', notice: '', result: null, t_name: false, t_wa: false });
+        if (typeof state !== 'undefined') state.selectedService = null;
+        bk.lastPre = null; bkRender(); break;
+    }
+  });
+  root.addEventListener('input', ev => {
+    const f = ev.target.dataset && ev.target.dataset.field; if (!f) return;
+    bk[f] = ev.target.value; bk['t_' + f] = true; bkValidateFields();
+  });
+}
+
+/* ---------- public entry point ---------- */
+function initBooking(){ bkRender(); }
+
+/* ===== MY CARD + HOME REVIEWS ===== */
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+
+  function unwrap(res, fallbackMsg) {
+    if (!res || !res.ok) {
+      throw new Error((res && res.error) || fallbackMsg || 'Something went wrong. Please try again.');
+    }
+    return res.data || {};
+  }
+
+  function cachedLists() {
+    return {
+      services: (typeof servicesCache !== 'undefined' && servicesCache) || [],
+      instructors: (typeof instructorsCache !== 'undefined' && instructorsCache) || []
+    };
+  }
+  function serviceName(b) {
+    if (b.service_name) return b.service_name;
+    const s = cachedLists().services.find((x) => x.service_id === b.service_id);
+    return (s && s.name) || b.service_id || 'Session';
+  }
+  function instructorName(b) {
+    if (b.instructor_name) return b.instructor_name;
+    const i = cachedLists().instructors.find((x) => x.barber_id === b.barber_id);
+    return (i && i.name) || b.barber_id || '-';
+  }
+
+  function truthy(v) { return v === true || String(v).toUpperCase() === 'TRUE' || v === 1 || v === '1'; }
+
+  function fmtDate(d) {
+    const dt = new Date(String(d).length === 10 ? d + 'T00:00:00' : d);
+    if (isNaN(dt)) return String(d || '');
+    return dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function stars(n) {
+    const r = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    return '★'.repeat(r) + '☆'.repeat(5 - r);
+  }
+
+  function normalizeWa(raw) {
+  return waNormalize(raw);
+}
+function isValidWa(d) {
+  return waIsValid(d);
+}
+  const mc = { wa: '', customer: null, bookings: [], reviewTarget: null, rating: 0, lastFocus: null };
+
+  function mcShowFieldError(msg) {
+    const el = $('mc-field-error');
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+
+  function mcSetStatus(html) { $('mc-status').innerHTML = html || ''; }
+
+  async function mcLoad(wa, opts) {
+    const silent = opts && opts.silent;
+    if (!silent) {
+      $('mc-result').hidden = true;
+      mcSetStatus('<div class="mc-msg">Loading your card…</div>');
+    }
+    $('mc-check').disabled = true;
+    try {
+      const data = unwrap(await apiGet('getCustomer', { whatsapp: wa, wa: wa }), 'Could not load your card.');
+      const c = data.customer || {};
+      mc.wa = wa;
+      mc.customer = c;
+      mc.bookings = Array.isArray(data.bookings) ? data.bookings : [];
+
+      if (!c.exists) {
+        $('mc-result').hidden = true;
+        mcSetStatus(
+          '<div class="mc-msg"><strong>No bookings found for this number yet.</strong><br>' +
+          'Book your first session and your stamp card will appear here.<br>' +
+          '<button type="button" class="mc-btn" id="mc-go-booking">Book a session</button></div>'
+        );
+        return;
+      }
+      mcSetStatus('');
+      mcRenderCard(c);
+      mcRenderHistory(mc.bookings);
+      $('mc-result').hidden = false;
+    } catch (err) {
+      $('mc-result').hidden = true;
+      mcSetStatus(
+        '<div class="mc-msg mc-msg--error"><strong>Oops!</strong> ' + esc(err.message) +
+        '<br><button type="button" class="mc-btn" id="mc-retry">Try again</button></div>'
+      );
+    } finally {
+      $('mc-check').disabled = false;
+    }
+  }
+
+  function mcRenderCard(c) {
+    const required = Number(c.stamps_required) || 10;
+    const stamps = Math.max(0, Number(c.stamps) || 0);
+    const filled = Math.min(stamps, required);
+    const toFree = c.stamps_to_free != null ? Number(c.stamps_to_free) : Math.max(0, required - stamps);
+    const free = truthy(c.free_available) || stamps >= required;
+
+    let circles = '';
+    for (let i = 1; i <= required; i++) {
+      circles += '<div class="mc-stamp' + (i <= filled ? ' mc-stamp--on' : '') + '" aria-hidden="true">' +
+                 (i <= filled ? '★' : '') + '</div>';
+    }
+
+    const progress = free
+      ? ''
+      : '<p class="mc-progress">' + esc(toFree) + ' more visit' + (toFree === 1 ? '' : 's') +
+        ' for a free Mini Bento Cake</p>';
+    const reward = free
+      ? '<div class="mc-reward">🎉 You earned a free Mini Bento Cake! Your next Mini Bento Cake session is on us.</div>'
+      : '';
+
+    $('mc-card').innerHTML =
+      '<div class="mc-card__head"><span class="mc-card__name">' + esc(c.name || 'Sweet Baker') + '</span>' +
+      '<span class="mc-card__count">' + esc(filled) + ' / ' + esc(required) + ' stamps</span></div>' +
+      '<div class="mc-stamps" role="img" aria-label="' + esc(filled) + ' of ' + esc(required) + ' stamps">' + circles + '</div>' +
+      progress + reward +
+      '<div class="mc-meta">Completed sessions: ' + esc(c.total_done || 0) +
+      ' · Free sessions redeemed: ' + esc(c.free_redeemed || 0) + '</div>';
+  }
+
+  function mcRenderHistory(list) {
+    const box = $('mc-history');
+    if (!list.length) {
+      box.innerHTML = '<div class="mc-msg">No bookings yet.</div>';
+      return;
+    }
+    const sorted = list.slice().sort((a, b) =>
+      (String(b.date) + String(b.start_time)).localeCompare(String(a.date) + String(a.start_time)));
+
+    box.innerHTML = sorted.map((b) => {
+      const status = String(b.status || 'Pending');
+      const cls = status.toLowerCase();
+      const price = truthy(b.is_free_loyalty) ? 'Free (loyalty)' : formatRupiah(Number(b.price_idr) || 0);
+      const time = esc(b.start_time || '') + (b.end_time ? '–' + esc(b.end_time) : '');
+
+      let action = '';
+      if (cls === 'done') {
+        action = truthy(b.has_review)
+          ? '<span class="mc-badge mc-badge--reviewed">✓ Reviewed</span>'
+          : '<button type="button" class="mc-btn mc-btn--sm" data-review="' + esc(b.booking_id) + '">Give Review</button>';
+      }
+
+      return '<article class="mc-item">' +
+        '<div class="mc-item__main">' +
+          '<div class="mc-item__title">' + esc(serviceName(b)) + '</div>' +
+          '<div class="mc-item__meta">' + esc(fmtDate(b.date)) + ' · ' + time + ' WIB</div>' +
+          '<div class="mc-item__meta">with ' + esc(instructorName(b)) + '</div>' +
+        '</div>' +
+        '<div class="mc-item__side">' +
+          '<span class="mc-price">' + esc(price) + '</span>' +
+          '<span class="mc-badge mc-badge--' + esc(cls) + '">' + esc(status) + '</span>' +
+          action +
+        '</div></article>';
+    }).join('');
+  }
+
+  function mcRenderStars() {
+    $('mc-stars').innerHTML = [1, 2, 3, 4, 5].map((n) =>
+      '<button type="button" class="mc-star' + (n <= mc.rating ? ' mc-star--on' : '') +
+      '" data-star="' + n + '" role="radio" aria-checked="' + (n === mc.rating) +
+      '" aria-label="' + n + ' star' + (n > 1 ? 's' : '') + '">★</button>'
+    ).join('');
+  }
+
+  function mcOpenReview(bookingId) {
+    const b = mc.bookings.find((x) => String(x.booking_id) === String(bookingId));
+    if (!b) return;
+    mc.reviewTarget = b;
+    mc.rating = 0;
+    mc.lastFocus = document.activeElement;
+    $('mc-modal-sub').textContent = serviceName(b) + ' · with ' + instructorName(b) + ' · ' + fmtDate(b.date);
+    $('mc-comment').value = '';
+    $('mc-count').textContent = '0';
+    $('mc-modal-error').hidden = true;
+    $('mc-submit').disabled = false;
+    $('mc-submit').textContent = 'Submit review';
+    mcRenderStars();
+    $('mc-modal').hidden = false;
+    const first = $('mc-stars').querySelector('button');
+    if (first) first.focus();
+  }
+
+  function mcCloseReview() {
+    $('mc-modal').hidden = true;
+    mc.reviewTarget = null;
+    if (mc.lastFocus && mc.lastFocus.focus) mc.lastFocus.focus();
+  }
+
+  function mcModalError(msg) {
+    const el = $('mc-modal-error');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  async function mcSubmitReview() {
+    const b = mc.reviewTarget;
+    if (!b) return;
+    const comment = $('mc-comment').value.trim();
+    if (mc.rating < 1 || mc.rating > 5) return mcModalError('Please choose a rating from 1 to 5 stars.');
+    if (comment.length > 200) return mcModalError('Comment must be 200 characters or fewer.');
+
+    $('mc-submit').disabled = true;
+    $('mc-submit').textContent = 'Sending…';
+    $('mc-modal-error').hidden = true;
+    try {
+      unwrap(await apiPost('submitReview', {
+        bookingId: b.booking_id, booking_id: b.booking_id,
+        whatsapp: mc.wa, wa: mc.wa,
+        rating: mc.rating, comment: comment
+      }), 'Could not submit your review.');
+
+      mcCloseReview();
+      await Promise.all([mcLoad(mc.wa, { silent: true }), loadHomeReviews()]);
+    } catch (err) {
+      mcModalError(err.message);
+      $('mc-submit').disabled = false;
+      $('mc-submit').textContent = 'Submit review';
+      if (/already|once|reviewed/i.test(err.message)) mcLoad(mc.wa, { silent: true });
+    }
+  }
+
+  function mcOnCheck() {
+    const wa = normalizeWa($('mc-wa').value);
+    if (!wa) return mcShowFieldError('Please enter your WhatsApp number.');
+    if (!isValidWa(wa)) {
+      return mcShowFieldError('Enter a valid Indonesian WhatsApp number (e.g. 0812 3456 7890). It should be 10–14 digits and start with 628.');
+    }
+    mcShowFieldError('');
+    $('mc-wa').value = wa;
+    mcLoad(wa);
+  }
+
+  async function loadHomeReviews() {
+    const body = $('rv-body');
+    if (!body) return;
+    body.innerHTML = '<div class="mc-msg">Loading reviews…</div>';
+    try {
+      const data = unwrap(await apiGet('getReviews', { limit: 3 }), 'Could not load reviews.');
+      const reviews = (Array.isArray(data.reviews) ? data.reviews : [])
+        .slice()
+        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+        .slice(0, 3);
+      const count = Number(data.count) || 0;
+
+      if (!count && !reviews.length) {
+        body.innerHTML = '<div class="mc-msg">No reviews yet. Be the first to share your experience after your session!</div>';
+        return;
+      }
+      const avg = Number(data.average_rating) || 0;
+
+      const summary =
+        '<div class="rv-summary">' +
+          '<div class="rv-avg">' + esc(avg.toFixed(1)) + '</div>' +
+          '<div><div class="rv-stars" aria-label="Average rating ' + esc(avg.toFixed(1)) + ' out of 5">' + stars(avg) + '</div>' +
+          '<div class="rv-count">' + esc(count) + ' review' + (count === 1 ? '' : 's') + '</div></div>' +
+        '</div>';
+
+      const cards = reviews.map((r) => {
+        const meta = [r.service_name, r.instructor_name ? 'with ' + r.instructor_name : '']
+          .filter(Boolean).map(esc).join(' · ');
+        const d = new Date(r.created_at);
+        const when = isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        return '<article class="rv-card">' +
+          '<div class="rv-card__top"><span class="rv-name">' + esc(r.customer_name || 'Guest') + '</span>' +
+          '<span class="rv-stars" aria-label="' + esc(r.rating) + ' out of 5">' + stars(r.rating) + '</span></div>' +
+          (r.comment ? '<p class="rv-comment">' + esc(r.comment) + '</p>' : '') +
+          '<div class="rv-meta">' + meta + (when ? (meta ? ' · ' : '') + esc(when) : '') + '</div>' +
+          '</article>';
+      }).join('');
+
+      body.innerHTML = summary + '<div class="rv-list">' + cards + '</div>';
+    } catch (err) {
+      body.innerHTML = '<div class="mc-msg mc-msg--error">Couldn’t load reviews right now. ' + esc(err.message) +
+        '<br><button type="button" class="mc-btn mc-btn--sm" id="rv-retry">Try again</button></div>';
+    }
+  }
+  window.loadHomeReviews = loadHomeReviews;
+
+  function init() {
+    if (!$('mc-check')) return;
+
+    $('mc-check').addEventListener('click', mcOnCheck);
+    $('mc-wa').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mcOnCheck(); } });
+
+    $('mc-status').addEventListener('click', (e) => {
+      if (e.target.id === 'mc-retry') mcLoad(mc.wa || normalizeWa($('mc-wa').value));
+      if (e.target.id === 'mc-go-booking') switchTab('booking');
+    });
+
+    $('mc-history').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-review]');
+      if (btn) mcOpenReview(btn.getAttribute('data-review'));
+    });
+
+    $('mc-stars').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-star]');
+      if (!btn) return;
+      mc.rating = Number(btn.getAttribute('data-star'));
+      mcRenderStars();
+      const again = $('mc-stars').querySelector('[data-star="' + mc.rating + '"]');
+      if (again) again.focus();
+    });
+
+    $('mc-comment').addEventListener('input', () => { $('mc-count').textContent = $('mc-comment').value.length; });
+    $('mc-cancel').addEventListener('click', mcCloseReview);
+    $('mc-submit').addEventListener('click', mcSubmitReview);
+    $('mc-modal').addEventListener('click', (e) => { if (e.target === $('mc-modal')) mcCloseReview(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('mc-modal').hidden) mcCloseReview(); });
+
+    const rvBody = $('rv-body');
+    if (rvBody) rvBody.addEventListener('click', (e) => { if (e.target.id === 'rv-retry') loadHomeReviews(); });
+
+    loadHomeReviews();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+/* ===== ADMIN PANEL (isolated IIFE) ===== */
+(function () {
+  'use strict';
+
+  var SS_KEY = 'adm_session';
+  var ACT_LOGIN = 'adminLogin';
+  var ACT_LIST = 'adminListBookings';
+  var ACT_UPDATE = 'updateBookingStatus';
+  var STATUSES = ['Pending', 'Confirmed', 'Done', 'Cancelled'];
+  var NEXT = {
+    Pending: ['Confirmed', 'Cancelled'],
+    Confirmed: ['Done', 'Cancelled'],
+    Done: [],
+    Cancelled: []
+  };
+  var HOURS = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+
+  var root = document.getElementById('adm-root');
+  var body = document.getElementById('adm-body');
+  if (!root || !body) { return; }
+  var fails = 0, lockUntil = 0;
+  var A = {
+    pin: null,
+    tab: 'today',
+    date: todayJkt(),
+    bookings: [],
+    instructors: [],
+    services: {},
+    loading: false,
+    error: '',
+    alertMsg: '',
+    f: { date: '', barber: '', status: '', q: '' }
+  };
+
+  /* ---------- helpers ---------- */
+  function admEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    if (c === '&') return '&amp;';
+    if (c === '<') return '&lt;';
+    if (c === '>') return '&gt;';
+    if (c === '"') return '&quot;';
+    if (c === String.fromCharCode(39)) return '&#39;';
+    return c;
+  });
+}
+  function todayJkt() {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
+  }
+  function normDate(v) {
+    var s = String(v == null ? '' : v);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { return s; }
+    var d = new Date(s);
+    if (isNaN(d.getTime())) { return s.slice(0, 10); }
+    return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(d);
+  }
+  function normTime(v) {
+    var s = String(v == null ? '' : v);
+    if (/^\d{1,2}:\d{2}/.test(s)) {
+      var p = s.split(':');
+      return ('0' + p[0]).slice(-2) + ':' + p[1].slice(0, 2);
+    }
+    var d = new Date(s);
+    if (isNaN(d.getTime())) { return s; }
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', hour12: false
+    }).format(d);
+  }
+  function normWa(v) {
+  return waNormalize(v);
+  }
+  function unwrap(r) {
+    if (r && typeof r === 'object' && !Array.isArray(r) && Object.prototype.hasOwnProperty.call(r, 'ok')) {
+      if (!r.ok) { throw new Error(r.error || 'Request failed'); }
+      return r.data;
+    }
+    return r;
+  }
+  function toArray(d, key) {
+    if (Array.isArray(d)) { return d; }
+    if (d && Array.isArray(d[key])) { return d[key]; }
+    if (d && Array.isArray(d.data)) { return d.data; }
+    return [];
+  }
+  function fmtDate(iso) {
+    var p = String(iso).split('-');
+    if (p.length !== 3) { return iso; }
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    return d.toLocaleDateString('id-ID', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  function addDays(iso, n) {
+    var p = iso.split('-');
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n));
+    return d.toISOString().slice(0, 10);
+  }
+  function normBooking(b) {
+    return {
+      id: b.booking_id || b.id || '',
+      name: b.customer_name || b.name || '',
+      wa: normWa(b.whatsapp || b.customer_wa || ''),
+      serviceId: b.service_id || '',
+      barberId: b.barber_id || b.instructor_id || '',
+      date: normDate(b.date),
+      start: normTime(b.start_time),
+      end: normTime(b.end_time),
+      status: b.status || 'Pending',
+      price: b.price_idr,
+      raw: b
+    };
+  }
+  function instrName(id) {
+    for (var i = 0; i < A.instructors.length; i++) {
+      if (A.instructors[i].id === id) { return A.instructors[i].name; }
+    }
+    return id || '-';
+  }
+  function serviceName(id) { return A.services[id] || id || '-'; }
+  function isAuthError(msg) {
+  return /\bpin\b|unauthori[sz]ed|forbidden|\bsession\b|not authori[sz]ed/i.test(String(msg || ''));
+  }
+
+  /* ---------- open / close ---------- */
+  function openAdmin() {
+    root.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var saved = null;
+    try { saved = sessionStorage.getItem(SS_KEY); } catch (e) { saved = null; }
+    if (saved) { A.pin = saved; loadAll(); } else { A.pin = null; renderLogin(''); }
+  }
+  function closeAdmin() {
+    root.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function syncHash() {
+    if (location.hash === '#admin') { openAdmin(); } else { closeAdmin(); }
+  }
+  function logout() {
+    try { sessionStorage.removeItem(SS_KEY); sessionStorage.clear(); } catch (e) { /* ignore */ }
+    A.pin = null; A.bookings = []; A.alertMsg = ''; A.error = '';
+    renderLogin('');
+  }
+
+  /* ---------- login ---------- */
+  function renderLogin(err) {
+    body.innerHTML =
+      '<div class="adm-card adm-login">' +
+      '<h2>Admin Login</h2>' +
+      '<p style="color:var(--cocoa-soft);margin:0 0 12px">Enter the admin PIN</p>' +
+      '<form id="adm-login-form" autocomplete="off">' +
+      '<input class="adm-input" id="adm-pin" type="password" inputmode="numeric" placeholder="PIN" aria-label="Admin PIN" required>' +
+      '<div class="adm-err" id="adm-login-err">' + admEsc(err) + '</div>' +
+      '<button class="adm-btn" type="submit" id="adm-login-btn" style="width:100%">Login</button>' +
+      '</form>' +
+      '<button class="adm-link" type="button" data-adm="close" style="margin-top:12px">Back to site</button>' +
+      '</div>';
+    var pinEl = document.getElementById('adm-pin');
+    if (pinEl) { pinEl.focus(); }
+  }
+  function submitLogin() {
+    var pinEl = document.getElementById('adm-pin');
+    var btn = document.getElementById('adm-login-btn');
+    var errEl = document.getElementById('adm-login-err');
+    var pin = pinEl ? pinEl.value.trim() : '';
+    if (!pin) { return; }
+    if (Date.now() < lockUntil) {
+    if (errEl) errEl.textContent = 'Too many attempts. Wait ' + Math.ceil((lockUntil - Date.now()) / 1000) + 's.';
+    return;
+  }
+    btn.disabled = true; btn.textContent = 'Checking...';
+    apiPost(ACT_LOGIN, { pin: pin }).then(function (raw) {
+      var d = unwrap(raw);
+      var token = (d && typeof d === 'object' && d.token) ? String(d.token) : '';
+  A.pin = token || pin;
+  try {
+    if (token) sessionStorage.setItem(SS_KEY, token);
+    else sessionStorage.removeItem(SS_KEY);
+  } catch (e) { /* ignore */ }      
+  loadAll();
+    }).catch(function (e) {
+      btn.disabled = false; btn.textContent = 'Login';
+      if (errEl) { errEl.textContent = (e && e.message) ? e.message : 'Login failed'; }
+      if (++fails >= 5) { lockUntil = Date.now() + 30000; fails = 0; }
+    });
+  }
+
+  /* ---------- data ---------- */
+  function loadAll() {
+    A.loading = true; A.error = '';
+    REP.model = null;
+    renderWorkspace();
+    var pInstr = apiGet('getInstructors').then(unwrap).catch(function () { return []; });
+    var pServ = apiGet('getServices').then(unwrap).catch(function () { return []; });
+    var pBook = apiPost(ACT_LIST, { pin: A.pin }).then(unwrap);
+    Promise.all([pInstr, pServ, pBook]).then(function (res) {
+      A.instructors = toArray(res[0], 'instructors').map(function (i) {
+        return { id: i.barber_id || i.id, name: i.name || i.barber_id || i.id };
+      });
+      var sv = {};
+      toArray(res[1], 'services').forEach(function (s) { sv[s.service_id || s.id] = s.name; });
+      A.services = sv;
+      A.bookings = toArray(res[2], 'bookings').map(normBooking);
+      A.bookings.forEach(function (b) {
+        if (b.barberId && !A.instructors.some(function (i) { return i.id === b.barberId; })) {
+          A.instructors.push({ id: b.barberId, name: b.barberId });
+        }
+      });
+      A.loading = false;
+      renderWorkspace();
+    }).catch(function (e) {
+      A.loading = false;
+      var msg = (e && e.message) ? e.message : 'Failed to load bookings';
+      if (isAuthError(msg)) {
+        try { sessionStorage.removeItem(SS_KEY); } catch (x) { /* ignore */ }
+        A.pin = null;
+        renderLogin('Session expired. Please login again.');
+        return;
+      }
+      A.error = msg;
+      renderWorkspace();
+    });
+  }
+
+  function changeStatus(id, status, btn) {
+    if (btn) { btn.disabled = true; }
+    apiPost(ACT_UPDATE, { booking_id: id, status: status, pin: A.pin, token: A.pin }).then(function (raw) {
+      var d = unwrap(raw);
+      var reward = (raw && raw.reward === true) || (d && typeof d === 'object' && d.reward === true);
+      if (reward) {
+        A.alertMsg = 'This customer earned a free Mini Bento Cake / loyalty reward!';
+      }
+      for (var i = 0; i < A.bookings.length; i++) {
+        if (A.bookings[i].id === id) { A.bookings[i].status = status; }
+      }
+      REP.model = null;
+      renderWorkspace();
+    }).catch(function (e) {
+      if (btn) { btn.disabled = false; }
+      var msg = (e && e.message) ? e.message : 'Update failed';
+      if (isAuthError(msg)) { logout(); return; }
+      A.error = msg;
+      renderWorkspace();
+    });
+  }
+
+  /* ---------- WhatsApp ---------- */
+  function waLink(b, kind) {
+    var det = 'Layanan: ' + serviceName(b.serviceId) + '\n' +
+      'Instruktur: ' + instrName(b.barberId) + '\n' +
+      'Tanggal: ' + fmtDate(b.date) + '\n' +
+      'Jam: ' + b.start + (b.end ? ' - ' + b.end : '') + ' WIB\n' +
+      'No. Booking: ' + b.id;
+    var msg;
+    if (kind === 'reminder') {
+      msg = 'Halo ' + b.name + ', ini pengingat dari Sugar & Sprinkles. ' +
+        'Besok kamu ada sesi:\n' + det + '\nSampai jumpa di studio kami di Jababeka, Cikarang!';
+    } else {
+      msg = 'Halo ' + b.name + ', booking kamu di Sugar & Sprinkles sudah kami konfirmasi:\n' +
+        det + '\nTerima kasih, sampai jumpa!';
+    }
+    return 'https://wa.me/' + encodeURIComponent(b.wa) + '?text=' + encodeURIComponent(msg);
+  }
+
+  /* ---------- render ---------- */
+  function actionsHtml(b) {
+    var h = '<div class="adm-acts">';
+    NEXT[b.status] && NEXT[b.status].forEach(function (s) {
+      h += '<button class="adm-btn' + (s === 'Cancelled' ? ' adm-ghost' : '') + '" data-adm="status" data-id="' +
+        admEsc(b.id) + '" data-status="' + s + '">' + s + '</button>';
+    });
+    h += '<button class="adm-btn adm-ghost" data-adm="wa" data-kind="confirm" data-id="' + admEsc(b.id) + '">Confirm (WA)</button>';
+    h += '<button class="adm-btn adm-ghost" data-adm="wa" data-kind="reminder" data-id="' + admEsc(b.id) + '">Reminder (1 day before)</button>';
+    h += '</div>';
+    return h;
+  }
+
+  function todayHtml() {
+    var day = A.bookings.filter(function (b) { return b.date === A.date; });
+    var cols = A.instructors.slice();
+    var h = '<div class="adm-bar">' +
+      '<button class="adm-btn adm-ghost adm-sm" data-adm="prev">< Prev</button>' +
+      '<input class="adm-input" type="date" id="adm-date" value="' + admEsc(A.date) + '" aria-label="Date">' +
+      '<button class="adm-btn adm-ghost adm-sm" data-adm="next">Next ></button>' +
+      '<button class="adm-btn adm-sm" data-adm="today">Today</button>' +
+      '<button class="adm-btn adm-ghost adm-sm" data-adm="refresh">Refresh</button>' +
+      '</div>';
+    h += '<p style="margin:0 0 10px;font-weight:700">' + admEsc(fmtDate(A.date)) + ' (' + day.length + ' bookings)</p>';
+    if (!cols.length) { return h + '<div class="adm-msg">No instructors found.</div>'; }
+    h += '<div class="adm-grid-scroll"><div class="adm-grid" style="grid-template-columns:56px repeat(' + cols.length + ',minmax(150px,1fr))">';
+    h += '<div></div>';
+    cols.forEach(function (c) { h += '<div class="adm-gh">' + admEsc(c.name) + '</div>'; });
+    HOURS.forEach(function (hr) {
+      var label = ('0' + hr).slice(-2) + ':00';
+      h += '<div class="adm-gt">' + label + '</div>';
+      cols.forEach(function (c) {
+        var items = day.filter(function (b) {
+          return b.barberId === c.id && parseInt(b.start.slice(0, 2), 10) === hr;
+        }).sort(function (a, b) { return a.start < b.start ? -1 : 1; });
+        h += '<div class="adm-cell">';
+        items.forEach(function (b) {
+          h += '<div class="adm-bk adm-s-' + admEsc(b.status) + '">' +
+            '<b>' + admEsc(b.start) + (b.end ? '-' + admEsc(b.end) : '') + ' ' + admEsc(b.name) + '</b>' +
+            admEsc(serviceName(b.serviceId)) + '<br>' + admEsc(b.status) +
+            actionsHtml(b) + '</div>';
+        });
+        h += '</div>';
+      });
+    });
+    h += '</div></div>';
+    h += '<p style="font-size:.8rem;color:var(--cocoa-soft)">Legend: ' +
+      STATUSES.map(function (s) { return '<span class="adm-badge adm-s-' + s + '">' + s + '</span>'; }).join(' ') + '</p>';
+    return h;
+  }
+
+  function filtered() {
+    var f = A.f, q = f.q.trim().toLowerCase(), qd = q.replace(/[^0-9]/g, '');
+    return A.bookings.filter(function (b) {
+      if (f.date && b.date !== f.date) { return false; }
+      if (f.barber && b.barberId !== f.barber) { return false; }
+      if (f.status && b.status !== f.status) { return false; }
+      if (q) {
+        var inName = b.name.toLowerCase().indexOf(q) > -1;
+        var inWa = qd && b.wa.indexOf(qd.replace(/^0/, '62')) > -1;
+        if (!inName && !inWa) { return false; }
+      }
+      return true;
+    }).sort(function (a, b) {
+      var ka = a.date + a.start, kb = b.date + b.start;
+      return ka < kb ? 1 : (ka > kb ? -1 : 0);
+    });
+  }
+
+  function allHtml() {
+    var f = A.f;
+    var h = '<div class="adm-bar">' +
+      '<input class="adm-input" type="date" id="adm-f-date" value="' + admEsc(f.date) + '" aria-label="Filter date">' +
+      '<select class="adm-select" id="adm-f-barber" aria-label="Filter instructor"><option value="">All instructors</option>' +
+      A.instructors.map(function (i) {
+        return '<option value="' + admEsc(i.id) + '"' + (f.barber === i.id ? ' selected' : '') + '>' + admEsc(i.name) + '</option>';
+      }).join('') + '</select>' +
+      '<select class="adm-select" id="adm-f-status" aria-label="Filter status"><option value="">All statuses</option>' +
+      STATUSES.map(function (s) {
+        return '<option value="' + s + '"' + (f.status === s ? ' selected' : '') + '>' + s + '</option>';
+      }).join('') + '</select>' +
+      '<input class="adm-input" type="search" id="adm-f-q" value="' + admEsc(f.q) + '" placeholder="Search name or WhatsApp" aria-label="Search">' +
+      '<button class="adm-btn adm-ghost adm-sm" data-adm="clear">Clear</button>' +
+      '<button class="adm-btn adm-ghost adm-sm" data-adm="refresh">Refresh</button>' +
+      '</div>';
+    h += '<div id="adm-table-area">' + tableHtml() + '</div>';
+    return h;
+  }
+
+  function tableHtml() {
+    var rows = filtered();
+    if (!rows.length) { return '<div class="adm-msg">No bookings match your filters.</div>'; }
+    var h = '<div class="adm-table-wrap"><table class="adm-table"><thead><tr>' +
+      '<th>Date</th><th>Time</th><th>Customer</th><th>Service</th><th>Instructor</th><th>Status</th><th>Actions</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function (b) {
+      h += '<tr><td>' + admEsc(b.date) + '</td>' +
+        '<td>' + admEsc(b.start) + (b.end ? '-' + admEsc(b.end) : '') + '</td>' +
+        '<td><b>' + admEsc(b.name) + '</b><br>' + admEsc(b.wa) + '</td>' +
+        '<td>' + admEsc(serviceName(b.serviceId)) + '</td>' +
+        '<td>' + admEsc(instrName(b.barberId)) + '</td>' +
+        '<td><span class="adm-badge adm-s-' + admEsc(b.status) + '">' + admEsc(b.status) + '</span></td>' +
+        '<td>' + actionsHtml(b) + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  function renderWorkspace() {
+    destroyReportCharts();
+    var h = '<div class="adm-top"><h2>Sugar & Sprinkles Admin</h2><div style="display:flex;gap:8px">' +
+      '<button class="adm-btn adm-ghost adm-sm" data-adm="close">Back to site</button>' +
+      '<button class="adm-btn adm-sm" data-adm="logout">Logout</button></div></div>';
+    if (A.alertMsg) {
+      h += '<div class="adm-alert" role="alert"><span>' + admEsc(A.alertMsg) +
+        '</span><button class="adm-btn adm-sm" data-adm="dismiss">OK</button></div>';
+    }
+    if (A.error) {
+      h += '<div class="adm-alert" role="alert" style="background:#fde2e8"><span>' + admEsc(A.error) +
+        '</span><button class="adm-btn adm-sm" data-adm="dismiss-err">OK</button></div>';
+    }
+    h += '<div class="adm-tabs">' +
+      '<button class="adm-tab' + (A.tab === 'today' ? ' adm-on' : '') + '" data-adm="tab" data-tab="today">Today\'s Bookings</button>' +
+      '<button class="adm-tab' + (A.tab === 'all' ? ' adm-on' : '') + '" data-adm="tab" data-tab="all">All Bookings</button>' +
+      '<button class="adm-tab' + (A.tab === 'reports' ? ' adm-on' : '') + '" data-adm="tab" data-tab="reports">Reports</button></div>';
+    h += '<div class="adm-card">';
+    if (A.loading) { h += '<div class="adm-msg">Loading bookings...</div>'; }
+    else if (A.tab === 'reports') { h += reportShellHtml(); }
+    else { h += (A.tab === 'today') ? todayHtml() : allHtml(); }
+    h += '</div>';
+    body.innerHTML = h;
+    if (A.tab === 'reports' && !A.loading) { showReports(); }
+  }
+
+  /* ================= REPORTS ================= */
+  var REP = {
+    month: todayJkt().slice(0, 7),
+    model: null, modelMonth: '', loading: false, error: '',
+    source: '', api: '',            // api: '' | 'getReport' | 'fallback'
+    req: 0, line: null, bar: null
+  };
+
+  function destroyReportCharts() {
+    if (REP.line) { REP.line.destroy(); REP.line = null; }
+    if (REP.bar) { REP.bar.destroy(); REP.bar = null; }
+  }
+
+  function loadReviewsSafe() {
+    return apiGet('getReviews', { limit: 1000 }).then(unwrap).then(function (d) {
+      return Array.isArray(d) ? d : toArray(d, 'reviews');
+    }).catch(function () { return []; });
+  }
+
+  function fetchReportData(month) {
+    function fallback() {
+      return Promise.all([
+        apiPost(ACT_LIST, { pin: A.pin, token: A.pin }).then(unwrap),
+        loadReviewsSafe()
+      ]).then(function (r) {
+        return { bookings: toArray(r[0], 'bookings'), reviews: r[1], source: 'adminListBookings (fallback)' };
+      });
+    }
+    if (REP.api === 'fallback') { return fallback(); }
+    return apiPost('getReport', { pin: A.pin, token: A.pin, month: month }).then(function (raw) {
+      if (raw && raw.ok === false) { throw new Error(raw.error || 'getReport failed'); }
+      var d = unwrap(raw);
+      var valid = Array.isArray(d) || (d && Array.isArray(d.bookings));
+      if (!valid) { throw new Error('getReport: unexpected response'); }
+      var reviews = (d && !Array.isArray(d) && Array.isArray(d.reviews)) ? d.reviews : null;
+      return (reviews ? Promise.resolve(reviews) : loadReviewsSafe()).then(function (rv) {
+        REP.api = 'getReport';
+        return { bookings: toArray(d, 'bookings'), reviews: rv, source: 'getReport' };
+      });
+    }).catch(function (e) {
+      var msg = (e && e.message) || '';
+      var unknownRoute = /unknown|unsupported|not (found|registered|supported)|invalid action|no such|route/i.test(msg);
+      if (!unknownRoute && isAuthError(msg)) { throw e; }
+      REP.api = 'fallback';
+      return fallback();
+    });
+  }
+
+  function reviewMonth(r) {
+    var s = String(r.created_at || '');
+    return /^\d{4}-\d{2}/.test(s) ? s.slice(0, 7) : normDate(s).slice(0, 7);
+  }
+
+  function buildModel(src, month) {
+    var rows = src.bookings.map(normBooking).filter(function (b) { return b.date.slice(0, 7) === month; });
+    var done = rows.filter(function (b) { return b.status === 'Done'; });
+    var cancelled = rows.filter(function (b) { return b.status === 'Cancelled'; });
+    var price = function (b) { return Number(b.price) || 0; };
+    var income = done.reduce(function (s, b) { return s + price(b); }, 0);
+
+    var ym = month.split('-');
+    var dim = new Date(Date.UTC(+ym[0], +ym[1], 0)).getUTCDate();
+    var daily = [], labels = [], i;
+    for (i = 1; i <= dim; i++) { daily.push(0); labels.push(String(i)); }
+    done.forEach(function (b) {
+      var d = parseInt(b.date.slice(8, 10), 10);
+      if (d >= 1 && d <= dim) { daily[d - 1] += price(b); }
+    });
+
+    var svc = {};
+    done.forEach(function (b) {
+      var k = b.serviceId || '-';
+      svc[k] = svc[k] || { name: serviceName(k), count: 0, income: 0 };
+      svc[k].count++; svc[k].income += price(b);
+    });
+    var topSvc = Object.keys(svc).map(function (k) { return svc[k]; })
+      .sort(function (a, b) { return b.count - a.count || b.income - a.income; }).slice(0, 5);
+
+    var monthIds = {};
+    rows.forEach(function (b) { monthIds[b.id] = true; });
+    var ids = A.instructors.map(function (x) { return x.id; });
+    rows.forEach(function (b) { if (b.barberId && ids.indexOf(b.barberId) < 0) { ids.push(b.barberId); } });
+    var bar = {};
+    ids.forEach(function (id) { bar[id] = { id: id, name: instrName(id), cust: {}, income: 0, rs: 0, rn: 0 }; });
+    done.forEach(function (b) {
+      var o = bar[b.barberId]; if (!o) { return; }
+      o.cust[b.wa || b.name] = true; o.income += price(b);
+    });
+    (src.reviews || []).forEach(function (r) {
+      var v = Number(r.rating); if (!(v >= 1 && v <= 5)) { return; }
+      var inScope = r.booking_id ? !!monthIds[r.booking_id] : reviewMonth(r) === month;
+      if (!inScope) { return; }
+      var bid = r.barber_id;
+      if (!bid && r.instructor_name) {
+        A.instructors.forEach(function (x) { if (x.name === r.instructor_name) { bid = x.id; } });
+      }
+      if (bar[bid]) { bar[bid].rs += v; bar[bid].rn++; }
+    });
+    var barbers = ids.map(function (id) {
+      var o = bar[id];
+      return { name: o.name, customers: Object.keys(o.cust).length, income: o.income,
+               rating: o.rn ? o.rs / o.rn : null, ratings: o.rn };
+    });
+
+    return {
+      rows: rows, doneCount: done.length, income: income,
+      avg: done.length ? Math.round(income / done.length) : 0,
+      cancelRate: rows.length ? (cancelled.length / rows.length) * 100 : 0,
+      total: rows.length, cancelled: cancelled.length,
+      labels: labels, daily: daily, top: topSvc, barbers: barbers, source: src.source
+    };
+  }
+
+  function reportShellHtml() {
+    return '<div class="rep-bar">' +
+      '<input class="adm-input" type="month" id="adm-rep-month" value="' + admEsc(REP.month) + '" aria-label="Report month" placeholder="YYYY-MM">' +
+      '<button class="adm-btn adm-ghost adm-sm" data-adm="rep-refresh">Refresh</button>' +
+      '<button class="adm-btn adm-sm" data-adm="rep-csv">Download CSV</button>' +
+      '</div><div id="rep-body"></div>';
+  }
+
+  function showReports() {
+    if (REP.model && REP.modelMonth === REP.month) { paintReport(); } else { loadReport(); }
+  }
+
+  function loadReport() {
+    var id = ++REP.req;
+    REP.loading = true; REP.error = '';
+    paintReport();
+    fetchReportData(REP.month).then(function (src) {
+      if (id !== REP.req) { return; }
+      REP.model = buildModel(src, REP.month);
+      REP.modelMonth = REP.month;
+      REP.loading = false;
+      paintReport();
+    }).catch(function (e) {
+      if (id !== REP.req) { return; }
+      REP.loading = false;
+      var msg = (e && e.message) || 'Failed to load report';
+      if (isAuthError(msg)) { logout(); return; }
+      REP.error = msg;
+      paintReport();
+    });
+  }
+
+  function paintReport() {
+    var box = document.getElementById('rep-body');
+    if (!box) { return; }
+    destroyReportCharts();
+    if (REP.loading) { box.innerHTML = '<div class="adm-msg">Loading report...</div>'; return; }
+    if (REP.error) {
+      box.innerHTML = '<div class="adm-msg">' + admEsc(REP.error) +
+        '<br><button class="adm-btn adm-sm" data-adm="rep-refresh" style="margin-top:8px">Try again</button></div>';
+      return;
+    }
+    var m = REP.model; if (!m) { return; }
+    var empty = '<div class="rep-empty">No completed bookings this month</div>';
+    var h = '<p class="rep-src">Source: ' + admEsc(m.source) + ' &middot; ' + m.total + ' bookings in month</p>';
+    h += '<div class="rep-cards">' +
+      kpi('Total income', formatRupiah(m.income)) +
+      kpi('Completed bookings', String(m.doneCount)) +
+      kpi('Average transaction', formatRupiah(m.avg)) +
+      kpi('Cancellation rate', m.cancelRate.toFixed(1) + '% (' + m.cancelled + '/' + m.total + ')') +
+      '</div>';
+    h += '<div class="rep-grid">' +
+      '<div class="rep-box"><h3>Daily income</h3><div class="rep-chart">' +
+        (m.doneCount ? '<canvas id="rep-line" aria-label="Daily income line chart" role="img"></canvas>' : empty) + '</div></div>' +
+      '<div class="rep-box"><h3>Top 5 services (completed)</h3><div class="rep-chart">' +
+        (m.top.length ? '<canvas id="rep-bar" aria-label="Top services bar chart" role="img"></canvas>' : empty) + '</div></div>' +
+      '</div>';
+    h += '<div class="rep-box"><h3>Instructor performance</h3><div class="adm-table-wrap"><table class="adm-table"><thead><tr>' +
+      '<th>Instructor</th><th>Customers</th><th>Income</th><th>Avg rating</th></tr></thead><tbody>' +
+      (m.barbers.length ? m.barbers.map(function (b) {
+        return '<tr><td><b>' + admEsc(b.name) + '</b></td><td>' + b.customers + '</td><td>' + admEsc(formatRupiah(b.income)) +
+          '</td><td>' + (b.rating == null ? '-' : b.rating.toFixed(1) + ' &#9733; (' + b.ratings + ')') + '</td></tr>';
+      }).join('') : '<tr><td colspan="4">No instructors found.</td></tr>') +
+      '</tbody></table></div></div>';
+    box.innerHTML = h;
+    drawCharts(m);
+  }
+
+  function kpi(label, value) {
+    return '<div class="rep-kpi"><div class="l">' + admEsc(label) + '</div><div class="v">' + admEsc(value) + '</div></div>';
+  }
+
+  function drawCharts(m) {
+    var lc = document.getElementById('rep-line'), bc = document.getElementById('rep-bar');
+    if ((lc || bc) && typeof Chart === 'undefined') {
+      [lc, bc].forEach(function (c) {
+        if (c && c.parentNode) { c.parentNode.innerHTML = '<div class="rep-empty">Chart library failed to load.</div>'; }
+      });
+      return;
+    }
+    if (lc) {
+      REP.line = new Chart(lc, {
+        type: 'line',
+        data: { labels: m.labels, datasets: [{ label: 'Income', data: m.daily, borderColor: '#D6336C',
+          backgroundColor: 'rgba(244,166,184,.35)', fill: true, tension: 0.25, pointRadius: 2 }] },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false },
+            tooltip: { callbacks: { label: function (c) { return formatRupiah(c.parsed.y); } } } },
+          scales: {
+            y: { beginAtZero: true, ticks: { callback: function (v) { return formatRupiah(v); } } },
+            x: { title: { display: true, text: 'Day of month' } }
+          }
+        }
+      });
+    }
+    if (bc) {
+      REP.bar = new Chart(bc, {
+        type: 'bar',
+        data: { labels: m.top.map(function (t) { return t.name; }),
+          datasets: [{ label: 'Completed bookings', data: m.top.map(function (t) { return t.count; }),
+            backgroundColor: '#F4A6B8', borderColor: '#D6336C', borderWidth: 1 }] },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false },
+            tooltip: { callbacks: {
+              label: function (c) { return c.parsed.x + ' booking(s)'; },
+              afterLabel: function (c) { return 'Income: ' + formatRupiah(m.top[c.dataIndex].income); }
+            } } },
+          scales: { x: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    }
+  }
+
+  /* ---------- CSV ---------- */
+  function csvCell(v, asText) {
+    var Q = String.fromCharCode(34), AP = String.fromCharCode(39);
+    var s = String(v == null ? '' : v);
+    if (asText && s) { s = '=' + Q + s + Q; }                 // keep 62... as text in Excel
+    else if (/^[=+\-@\t\r]/.test(s)) { s = AP + s; }          // block formula injection
+    return Q + s.split(Q).join(Q + Q) + Q;
+  }
+
+  function downloadCsv() {
+    var m = REP.model;
+    if (!m || REP.modelMonth !== REP.month) { return; }
+    var cols = ['booking_id', 'created_at', 'customer_id', 'customer_name', 'whatsapp', 'service_id', 'service_name',
+      'barber_id', 'instructor_name', 'date', 'start_time', 'end_time', 'duration_min', 'persons', 'price_idr',
+      'is_free_loyalty', 'status', 'notes'];
+    var rows = m.rows.slice().sort(function (a, b) { return (a.date + a.start) < (b.date + b.start) ? -1 : 1; });
+    var lines = [cols.map(function (c) { return csvCell(c); }).join(',')];
+    rows.forEach(function (b) {
+      var r = b.raw || {};
+      var vals = {
+        booking_id: b.id, created_at: r.created_at, customer_id: r.customer_id, customer_name: b.name,
+        whatsapp: b.wa, service_id: b.serviceId, service_name: serviceName(b.serviceId),
+        barber_id: b.barberId, instructor_name: instrName(b.barberId), date: b.date,
+        start_time: b.start, end_time: b.end, duration_min: r.duration_min, persons: r.persons,
+        price_idr: b.price, is_free_loyalty: r.is_free_loyalty, status: b.status, notes: r.notes
+      };
+      lines.push(cols.map(function (c) { return csvCell(vals[c], c === 'whatsapp'); }).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'sugar-sprinkles-bookings-' + REP.month + '.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  /* ---------- Reports events (separate listeners; existing ones untouched) ---------- */
+  body.addEventListener('change', function (e) {
+    if (e.target.id !== 'adm-rep-month') { return; }
+    if (/^\d{4}-\d{2}$/.test(e.target.value)) { REP.month = e.target.value; loadReport(); }
+  });
+  body.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-adm]') : null;
+    if (!el) { return; }
+    var act = el.getAttribute('data-adm');
+    if (act === 'rep-refresh') { loadReport(); }
+    else if (act === 'rep-csv') { downloadCsv(); }
+  });
+
+  /* ---------- events (delegated) ---------- */
+  body.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'adm-login-form') { e.preventDefault(); submitLogin(); }
+  });
+  body.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-adm]') : null;
+    if (!el) { return; }
+    var act = el.getAttribute('data-adm');
+    if (act === 'close') { if (location.hash === '#admin') { history.pushState('', document.title, location.pathname + location.search); } closeAdmin(); }
+    else if (act === 'logout') { logout(); }
+    else if (act === 'tab') { A.tab = el.getAttribute('data-tab'); renderWorkspace(); }
+    else if (act === 'refresh') { loadAll(); }
+    else if (act === 'dismiss') { A.alertMsg = ''; renderWorkspace(); }
+    else if (act === 'dismiss-err') { A.error = ''; renderWorkspace(); }
+    else if (act === 'today') { A.date = todayJkt(); renderWorkspace(); }
+    else if (act === 'prev') { A.date = addDays(A.date, -1); renderWorkspace(); }
+    else if (act === 'next') { A.date = addDays(A.date, 1); renderWorkspace(); }
+    else if (act === 'clear') { A.f = { date: '', barber: '', status: '', q: '' }; renderWorkspace(); }
+    else if (act === 'status') { changeStatus(el.getAttribute('data-id'), el.getAttribute('data-status'), el); }
+    else if (act === 'wa') {
+      var id = el.getAttribute('data-id'), bk2 = null;
+      for (var i = 0; i < A.bookings.length; i++) { if (A.bookings[i].id === id) { bk2 = A.bookings[i]; } }
+      if (bk2 && bk2.wa) { window.open(waLink(bk2, el.getAttribute('data-kind')), '_blank', 'noopener'); }
+    }
+  });
+  body.addEventListener('change', function (e) {
+    var id = e.target.id;
+    if (id === 'adm-date') { if (e.target.value) { A.date = e.target.value; renderWorkspace(); } }
+    else if (id === 'adm-f-date') { A.f.date = e.target.value; refreshTable(); }
+    else if (id === 'adm-f-barber') { A.f.barber = e.target.value; refreshTable(); }
+    else if (id === 'adm-f-status') { A.f.status = e.target.value; refreshTable(); }
+  });
+  body.addEventListener('input', function (e) {
+    if (e.target.id === 'adm-f-q') { A.f.q = e.target.value; refreshTable(); }
+  });
+  function refreshTable() {
+    var area = document.getElementById('adm-table-area');
+    if (area) { area.innerHTML = tableHtml(); }
+  }
+
+  var openLink = document.getElementById('adm-open-link');
+  if (openLink) {
+    openLink.addEventListener('click', function (e) {
+      if (location.hash === '#admin') { e.preventDefault(); openAdmin(); }
+    });
+  }
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
+})();
+
+/* ---------- Init ---------- */
+loadServices();
+</script>
+</body>
+</html>
